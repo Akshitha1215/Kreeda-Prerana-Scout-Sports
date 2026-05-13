@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">Kreeda Prerana Scout</string>
+
+    <string name="student_login">Student Login</string>
+    <string name="teacher_login">Teacher Login</string>
+
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+
+    <string name="login">LOGIN</string>
+
+    <string name="welcome">Welcome to Kreeda Prerana Scout</string>
+
+    <string name="add_student_title">Add Student</string>
+    <string name="student_name_hint">Student Name</string>
+    <string name="age_hint">Age</string>
+    <string name="sport_name_hint">Sport Name</string>
+    <string name="save_student_btn">SAVE STUDENT</string>
+
+</resources>

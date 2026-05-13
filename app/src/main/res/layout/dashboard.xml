@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Background Image -->
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/sportsbg" />
+
+    <!-- Dark Overlay -->
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#70000000" />
+
+    <!-- Main Content -->
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:padding="24dp">
+
+            <!-- Title -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kreeda Prerana Scout"
+                android:textColor="#FFFFFF"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:layout_marginTop="40dp"
+                android:layout_marginBottom="40dp" />
+
+            <!-- Add Student -->
+
+            <Button
+                android:id="@+id/addStudentBtn"
+                android:layout_width="260dp"
+                android:layout_height="60dp"
+                android:text="Add Student"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#4CAF50"
+                android:layout_marginBottom="20dp" />
+
+            <!-- View Students -->
+
+            <Button
+                android:id="@+id/viewStudentsBtn"
+                android:layout_width="260dp"
+                android:layout_height="60dp"
+                android:text="View Students"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#2196F3"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Leaderboard -->
+
+            <Button
+                android:id="@+id/leaderboardBtn"
+                android:layout_width="260dp"
+                android:layout_height="60dp"
+                android:text="Leaderboard"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#FF9800"
+                android:layout_marginBottom="20dp" />
+
+            <!-- Performance -->
+
+            <Button
+                android:id="@+id/performanceBtn"
+                android:layout_width="260dp"
+                android:layout_height="60dp"
+                android:text="Performance"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#9C27B0"
+                android:layout_marginBottom="20dp" />
+
+            <Button
+                android:id="@+id/stopwatchBtn"
+                android:layout_width="260dp"
+                android:layout_height="60dp"
+                android:text="Sports Stopwatch"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#009688"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- Logout -->
+
+            <Button
+                android:id="@+id/logoutBtn"
+                android:layout_width="260dp"
+                android:layout_height="60dp"
+                android:text="Logout"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#F44336"
+                android:layout_marginBottom="40dp" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

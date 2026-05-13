@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Internet Permission -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.KreedaPreranaScoutSports">
+        <activity
+            android:name=".TeacherRegisterActivity"
+            android:exported="false" />
+        <!-- Main Activity -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity> <!-- Student Register -->
+        <activity
+            android:name=".StudentRegisterActivity"
+            android:exported="false" /> <!-- Student Login -->
+        <activity
+            android:name=".StudentLoginActivity"
+            android:exported="false" /> <!-- Teacher Login -->
+        <activity
+            android:name=".TeacherLoginActivity"
+            android:exported="false" /> <!-- Dashboard -->
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="false" /> <!-- Add Student -->
+        <activity
+            android:name=".AddStudentActivity"
+            android:exported="false" /> <!-- View Students -->
+        <activity
+            android:name=".ViewStudentsActivity"
+            android:exported="false" /> <!-- Performance Input -->
+        <activity
+            android:name=".PerformanceInputActivity"
+            android:exported="false" /> <!-- Leaderboard -->
+        <activity
+            android:name=".LeaderboardActivity"
+            android:exported="false" /> <!-- Stopwatch -->
+        <activity
+            android:name=".StopwatchActivity"
+            android:exported="false" /> <!-- Teacher Dashboard -->
+        <activity
+            android:name=".TeacherDashboardActivity"
+            android:exported="false" /> <!-- Student Dashboard -->
+        <activity
+            android:name=".StudentDashboardActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".TeacherRegisterActivity"
+            android:exported="false" />
+
+
+    </application>
+
+</manifest>

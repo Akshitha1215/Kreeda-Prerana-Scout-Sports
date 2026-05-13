@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Background Image -->
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/sportsbg"/>
+
+    <!-- Dark Overlay -->
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#70000000"/>
+
+    <!-- Main Layout -->
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="30dp"
+            android:gravity="center">
+
+            <!-- Title -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/add_student_title"
+                android:textColor="#FFFFFF"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="35dp"/>
+
+            <!-- Name -->
+
+            <EditText
+                android:id="@+id/studentName"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="@string/student_name_hint"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#DDDDDD"
+                android:background="#40FFFFFF"
+                android:padding="15dp"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- Age -->
+
+            <EditText
+                android:id="@+id/studentAge"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="@string/age_hint"
+                android:inputType="number"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#DDDDDD"
+                android:background="#40FFFFFF"
+                android:padding="15dp"
+                android:layout_marginBottom="20dp"/>
+
+            <Spinner
+                android:id="@+id/categorySpinner"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:background="#40FFFFFF"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- Sport -->
+
+            <EditText
+                android:id="@+id/studentSport"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="@string/sport_name_hint"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#DDDDDD"
+                android:background="#40FFFFFF"
+                android:padding="15dp"
+                android:layout_marginBottom="30dp"/>
+
+            <!-- Save Button -->
+
+            <Button
+                android:id="@+id/saveBtn"
+                android:layout_width="250dp"
+                android:layout_height="55dp"
+                android:text="@string/save_student_btn"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#FF6F00"
+                android:layout_marginBottom="20dp"/>
+
+            <ImageView
+                android:id="@+id/studentImage"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:src="@android:drawable/ic_menu_gallery"
+                android:background="#FFFFFF"
+                android:padding="10dp"
+                android:layout_gravity="center"
+                android:layout_marginBottom="20dp"/>
+
+            <Button
+                android:id="@+id/uploadBtn"
+                android:layout_width="250dp"
+                android:layout_height="55dp"
+                android:text="UPLOAD PHOTO"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#FF9800"
+                android:layout_marginBottom="20dp"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

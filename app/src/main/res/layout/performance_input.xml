@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Background -->
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/sportsbg"/>
+
+    <!-- Overlay -->
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#70000000"/>
+
+    <!-- Main Content -->
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:gravity="center">
+
+            <!-- Title -->
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Performance Entry"
+                android:textColor="#FFFFFF"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="30dp"/>
+
+            <!-- Student Name -->
+
+            <EditText
+                android:id="@+id/performanceName"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Student Name"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#DDDDDD"
+                android:background="#40FFFFFF"
+                android:padding="12dp"
+                android:textSize="18sp"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- Event -->
+
+            <EditText
+                android:id="@+id/performanceEvent"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Event (100m, Long Jump)"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#DDDDDD"
+                android:background="#40FFFFFF"
+                android:padding="12dp"
+                android:textSize="18sp"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- Score -->
+
+            <EditText
+                android:id="@+id/performanceScore"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Performance Score"
+                android:inputType="number"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#DDDDDD"
+                android:background="#40FFFFFF"
+                android:padding="12dp"
+                android:textSize="18sp"
+                android:layout_marginBottom="20dp"/>
+
+            <!-- Timing -->
+
+            <EditText
+                android:id="@+id/performanceTiming"
+                android:layout_width="match_parent"
+                android:layout_height="55dp"
+                android:hint="Timing / Distance"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#DDDDDD"
+                android:background="#40FFFFFF"
+                android:padding="12dp"
+                android:textSize="18sp"
+                android:layout_marginBottom="30dp"/>
+
+            <!-- Save -->
+
+            <Button
+                android:id="@+id/savePerformanceBtn"
+                android:layout_width="260dp"
+                android:layout_height="60dp"
+                android:text="Save Performance"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:backgroundTint="#4CAF50"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

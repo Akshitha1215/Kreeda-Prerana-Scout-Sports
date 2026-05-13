@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">ಕ್ರೀಡಾ ಪ್ರೇರಣಾ ಸ್ಕೌಟ್</string>
+
+    <string name="student_login">ವಿದ್ಯಾರ್ಥಿ ಲಾಗಿನ್</string>
+    <string name="teacher_login">ಶಿಕ್ಷಕರ ಲಾಗಿನ್</string>
+
+    <string name="email">ಇಮೇಲ್</string>
+    <string name="password">ಪಾಸ್ವರ್ಡ್</string>
+
+    <string name="login">ಲಾಗಿನ್</string>
+
+    <string name="welcome">ಕ್ರೀಡಾ ಪ್ರೇರಣಾ ಸ್ಕೌಟ್‌ಗೆ ಸ್ವಾಗತ</string>
+
+    <string name="add_student_title">ವಿದ್ಯಾರ್ಥಿಯನ್ನು ಸೇರಿಸಿ</string>
+    <string name="student_name_hint">ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು</string>
+    <string name="age_hint">ವಯಸ್ಸು</string>
+    <string name="sport_name_hint">ಕ್ರೀಡೆಯ ಹೆಸರು</string>
+    <string name="save_student_btn">ವಿದ್ಯಾರ್ಥಿಯನ್ನು ಉಳಿಸಿ</string>
+
+</resources>
