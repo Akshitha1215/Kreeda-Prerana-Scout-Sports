@@ -1,30 +1,22 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.os.Handler;
+import android.content.Intent
+import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import androidx.appcompat.app.AppCompatActivity
 
-import androidx.appcompat.app.AppCompatActivity;
+class SplashActivity : AppCompatActivity() {
 
-public class SplashActivity extends AppCompatActivity {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_splash)
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+        Handler(Looper.getMainLooper()).postDelayed({
 
-        setContentView(R.layout.activity_splash);
+            startActivity(Intent(this, MainActivity::class.java))
+            finish()
 
-        new Handler().postDelayed(() -> {
-
-            Intent intent = new Intent(
-                    SplashActivity.this,
-                    MainActivity.class
-            );
-
-            startActivity(intent);
-
-            finish();
-
-        }, 3000);
+        }, 2000)
     }
 }

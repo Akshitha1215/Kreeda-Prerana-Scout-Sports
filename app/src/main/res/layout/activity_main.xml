@@ -1,107 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- Sports Background -->
-
-    <ImageView
+    <FrameLayout
+        android:id="@+id/fragmentContainer"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:scaleType="centerCrop"
-        android:src="@drawable/sportsbg"/>
+        android:layout_above="@id/bottomNav" />
 
-    <!-- Dark Overlay -->
-
-    <View
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="#70000000"/>
-
-    <!-- Main Content -->
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:padding="24dp">
-
-            <!-- App Logo -->
-
-            <ImageView
-                android:layout_width="120dp"
-                android:layout_height="120dp"
-                android:src="@mipmap/ic_launcher"
-                android:layout_marginTop="50dp"
-                android:layout_marginBottom="20dp"/>
-
-            <!-- Title -->
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Kreeda Prerana Scout"
-                android:textColor="#FFFFFF"
-                android:textSize="34sp"
-                android:textStyle="bold"
-                android:gravity="center"
-                android:layout_marginBottom="10dp"/>
-
-            <!-- Subtitle -->
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Sports Performance Management"
-                android:textColor="#FFFFFF"
-                android:textSize="18sp"
-                android:gravity="center"
-                android:layout_marginBottom="40dp"/>
-
-            <!-- Student Login Button -->
-
-            <Button
-                android:id="@+id/studentBtn"
-                android:layout_width="280dp"
-                android:layout_height="60dp"
-                android:text="Student Login"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="#FFFFFF"
-                android:backgroundTint="#4CAF50"
-                android:layout_marginBottom="25dp"/>
-
-            <!-- Teacher Login Button -->
-
-            <Button
-                android:id="@+id/teacherBtn"
-                android:layout_width="280dp"
-                android:layout_height="60dp"
-                android:text="Teacher Login"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:textColor="#FFFFFF"
-                android:backgroundTint="#FF9800"
-                android:layout_marginBottom="40dp"/>
-
-            <!-- Footer -->
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Train • Track • Achieve"
-                android:textColor="#FFFFFF"
-                android:textSize="16sp"
-                android:textStyle="italic"/>
-
-        </LinearLayout>
-
-    </ScrollView>
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        app:menu="@menu/bottom_nav_menu" />
 
 </RelativeLayout>

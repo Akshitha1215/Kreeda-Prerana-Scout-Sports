@@ -1,14 +1,13 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.os.Bundle;
+import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
 
-import androidx.appcompat.app.AppCompatActivity;
+class PerformanceActivity : AppCompatActivity() {
 
-public class PerformanceActivity extends AppCompatActivity {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.performance);
+        setContentView(R.layout.performance)
     }
 }

@@ -1,40 +1,12 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-public class PerformanceModel {
+data class PerformanceModel(
 
-    String name;
-    String event;
-    String score;
-    String timing;
+        var name: String = "",
 
-    public PerformanceModel() {
+        var event: String = "",
 
-    }
+        var score: String = "",
 
-    public PerformanceModel(String name,
-                            String event,
-                            String score,
-                            String timing) {
-
-        this.name = name;
-        this.event = event;
-        this.score = score;
-        this.timing = timing;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getEvent() {
-        return event;
-    }
-
-    public String getScore() {
-        return score;
-    }
-
-    public String getTiming() {
-        return timing;
-    }
-}
+        var timing: String = ""
+)

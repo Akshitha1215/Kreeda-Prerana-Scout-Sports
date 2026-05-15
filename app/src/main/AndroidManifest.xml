@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Internet Permission -->
+
+    <!-- Permissions -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
 
     <application
         android:allowBackup="true"
@@ -10,57 +13,40 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.KreedaPreranaScoutSports">
+
+        <!-- 🟢 SPLASH SCREEN (NEW START SCREEN) -->
         <activity
-            android:name=".TeacherRegisterActivity"
-            android:exported="false" />
-        <!-- Main Activity -->
-        <activity
-            android:name=".MainActivity"
+            android:name=".SplashActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity> <!-- Student Register -->
+        </activity>
+
+        <!-- MAIN -->
         <activity
-            android:name=".StudentRegisterActivity"
-            android:exported="false" /> <!-- Student Login -->
-        <activity
-            android:name=".StudentLoginActivity"
-            android:exported="false" /> <!-- Teacher Login -->
-        <activity
-            android:name=".TeacherLoginActivity"
-            android:exported="false" /> <!-- Dashboard -->
-        <activity
-            android:name=".DashboardActivity"
-            android:exported="false" /> <!-- Add Student -->
-        <activity
-            android:name=".AddStudentActivity"
-            android:exported="false" /> <!-- View Students -->
-        <activity
-            android:name=".ViewStudentsActivity"
-            android:exported="false" /> <!-- Performance Input -->
-        <activity
-            android:name=".PerformanceInputActivity"
-            android:exported="false" /> <!-- Leaderboard -->
-        <activity
-            android:name=".LeaderboardActivity"
-            android:exported="false" /> <!-- Stopwatch -->
-        <activity
-            android:name=".StopwatchActivity"
-            android:exported="false" /> <!-- Teacher Dashboard -->
-        <activity
-            android:name=".TeacherDashboardActivity"
-            android:exported="false" /> <!-- Student Dashboard -->
-        <activity
-            android:name=".StudentDashboardActivity"
+            android:name=".MainActivity"
             android:exported="false" />
 
-        <activity
-            android:name=".TeacherRegisterActivity"
-            android:exported="false" />
+        <!-- AUTH -->
+        <activity android:name=".StudentRegisterActivity" android:exported="false" />
+        <activity android:name=".StudentLoginActivity" android:exported="false" />
+        <activity android:name=".TeacherRegisterActivity" android:exported="false" />
+        <activity android:name=".TeacherLoginActivity" android:exported="false" />
 
+        <!-- DASHBOARDS -->
+        <activity android:name=".DashboardActivity" android:exported="false" />
+        <activity android:name=".StudentDashboardActivity" android:exported="false" />
+        <activity android:name=".TeacherDashboardActivity" android:exported="false" />
+
+        <!-- FEATURES -->
+        <activity android:name=".AddStudentActivity" android:exported="false" />
+        <activity android:name=".ViewStudentsActivity" android:exported="false" />
+        <activity android:name=".PerformanceInputActivity" android:exported="false" />
+        <activity android:name=".LeaderboardActivity" android:exported="false" />
+        <activity android:name=".StopwatchActivity" android:exported="false" />
+        <activity android:name=".AnalyticsActivity" android:exported="false" />
 
     </application>
 

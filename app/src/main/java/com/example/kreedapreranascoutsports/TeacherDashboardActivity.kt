@@ -1,204 +1,203 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.content.Intent;
-import android.os.Bundle;
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.cardview.widget.CardView
+import com.google.firebase.database.*
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.cardview.widget.CardView;
+class TeacherDashboardActivity : AppCompatActivity() {
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
+    private lateinit var addStudentCard: CardView
 
-public class TeacherDashboardActivity extends AppCompatActivity {
+    private lateinit var viewStudentCard: CardView
 
-    CardView addStudentCard;
-    CardView viewStudentCard;
-    CardView performanceCard;
-    CardView leaderboardCard;
-    CardView analyticsCard;
-    CardView logoutCard;
+    private lateinit var performanceCard: CardView
 
-    BottomNavigationView bottomNavigation;
+    private lateinit var leaderboardCard: CardView
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    private lateinit var analyticsCard: CardView
 
-        setContentView(R.layout.teacher_dashboard);
+    private lateinit var logoutCard: CardView
 
-        // Cards
+    private lateinit var analyticsBtn: Button
+
+    // DASHBOARD COUNTS
+
+    private lateinit var athletesCount: TextView
+
+    private lateinit var trialsCount: TextView
+
+    private lateinit var badgesCount: TextView
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        setContentView(R.layout.teacher_dashboard)
+
+        // CONNECT XML IDS
 
         addStudentCard =
-                findViewById(R.id.addStudentCard);
+            findViewById(R.id.addStudentCard)
 
         viewStudentCard =
-                findViewById(R.id.viewStudentCard);
+            findViewById(R.id.viewStudentCard)
 
         performanceCard =
-                findViewById(R.id.performanceCard);
+            findViewById(R.id.performanceCard)
 
         leaderboardCard =
-                findViewById(R.id.leaderboardCard);
+            findViewById(R.id.leaderboardCard)
 
         analyticsCard =
-                findViewById(R.id.analyticsCard);
+            findViewById(R.id.analyticsCard)
 
         logoutCard =
-                findViewById(R.id.logoutCard);
+            findViewById(R.id.logoutCard)
 
-        // Bottom Navigation
+        analyticsBtn =
+            findViewById(R.id.analyticsBtn)
 
-        bottomNavigation =
-                findViewById(R.id.bottomNavigation);
+        // COUNT TEXTVIEWS
 
-        // Add Athlete
+        athletesCount =
+            findViewById(R.id.athletesCount)
 
-        addStudentCard.setOnClickListener(v -> {
+        trialsCount =
+            findViewById(R.id.trialsCount)
 
-            startActivity(
-                    new Intent(
-                            TeacherDashboardActivity.this,
-                            AddStudentActivity.class
-                    )
-            );
+        badgesCount =
+            findViewById(R.id.badgesCount)
 
-        });
+        // LOAD COUNTS
 
-        // Athlete List
+        loadDashboardCounts()
 
-        viewStudentCard.setOnClickListener(v -> {
+        // ADD STUDENT
 
-            startActivity(
-                    new Intent(
-                            TeacherDashboardActivity.this,
-                            ViewStudentsActivity.class
-                    )
-            );
-
-        });
-
-        // Trial Logger
-
-        performanceCard.setOnClickListener(v -> {
+        addStudentCard.setOnClickListener {
 
             startActivity(
-                    new Intent(
-                            TeacherDashboardActivity.this,
-                            PerformanceInputActivity.class
-                    )
-            );
+                Intent(
+                    this,
+                    AddStudentActivity::class.java
+                )
+            )
+        }
 
-        });
+        // VIEW STUDENTS
 
-        // Leaderboard
-
-        leaderboardCard.setOnClickListener(v -> {
-
-            startActivity(
-                    new Intent(
-                            TeacherDashboardActivity.this,
-                            LeaderboardActivity.class
-                    )
-            );
-
-        });
-
-        // Analytics
-
-        analyticsCard.setOnClickListener(v -> {
+        viewStudentCard.setOnClickListener {
 
             startActivity(
-                    new Intent(
-                            TeacherDashboardActivity.this,
-                            LeaderboardActivity.class
-                    )
-            );
+                Intent(
+                    this,
+                    ViewStudentsActivity::class.java
+                )
+            )
+        }
 
-        });
+        // PERFORMANCE
 
-        // Logout
-
-        logoutCard.setOnClickListener(v -> {
+        performanceCard.setOnClickListener {
 
             startActivity(
-                    new Intent(
-                            TeacherDashboardActivity.this,
-                            MainActivity.class
-                    )
-            );
+                Intent(
+                    this,
+                    PerformanceInputActivity::class.java
+                )
+            )
+        }
 
-            finish();
+        // LEADERBOARD
 
-        });
+        leaderboardCard.setOnClickListener {
 
-        // Bottom Navigation Clicks
+            startActivity(
+                Intent(
+                    this,
+                    LeaderboardActivity::class.java
+                )
+            )
+        }
 
-        bottomNavigation.setOnItemSelectedListener(item -> {
+        // ANALYTICS
 
-            int id = item.getItemId();
+        analyticsCard.setOnClickListener {
 
-            // Home
+            startActivity(
+                Intent(
+                    this,
+                    AnalyticsActivity::class.java
+                )
+            )
+        }
 
-            if(id == R.id.nav_home) {
+        analyticsBtn.setOnClickListener {
 
-                return true;
+            startActivity(
+                Intent(
+                    this,
+                    AnalyticsActivity::class.java
+                )
+            )
+        }
 
-            }
+        // LOGOUT
 
-            // Athletes
+        logoutCard.setOnClickListener {
 
-            else if(id == R.id.nav_students) {
+            startActivity(
+                Intent(
+                    this,
+                    MainActivity::class.java
+                )
+            )
 
-                startActivity(
-                        new Intent(
-                                TeacherDashboardActivity.this,
-                                ViewStudentsActivity.class
-                        )
-                );
+            finish()
+        }
+    }
 
-                return true;
+    // LOAD DASHBOARD COUNTS
 
-            }
+    private fun loadDashboardCounts() {
 
-            // Timer
+        // ATHLETES COUNT
 
-            else if(id == R.id.nav_timer) {
+        FirebaseDatabase.getInstance()
+            .getReference("Students")
+            .addValueEventListener(object : ValueEventListener {
 
-                startActivity(
-                        new Intent(
-                                TeacherDashboardActivity.this,
-                                StopwatchActivity.class
-                        )
-                );
+                override fun onDataChange(snapshot: DataSnapshot) {
 
-                return true;
+                    athletesCount.text =
+                        snapshot.childrenCount.toString()
+                }
 
-            }
+                override fun onCancelled(error: DatabaseError) {
+                }
+            })
 
-            // Leaderboard
+        // TRIALS COUNT
 
-            else if(id == R.id.nav_leaderboard) {
+        FirebaseDatabase.getInstance()
+            .getReference("Performance")
+            .addValueEventListener(object : ValueEventListener {
 
-                startActivity(
-                        new Intent(
-                                TeacherDashboardActivity.this,
-                                LeaderboardActivity.class
-                        )
-                );
+                override fun onDataChange(snapshot: DataSnapshot) {
 
-                return true;
+                    trialsCount.text =
+                        snapshot.childrenCount.toString()
+                }
 
-            }
+                override fun onCancelled(error: DatabaseError) {
+                }
+            })
 
-            // Profile
+        // BADGES COUNT
 
-            else if(id == R.id.nav_profile) {
-
-                return true;
-            }
-
-            return false;
-
-        });
-
+        badgesCount.text = "0"
     }
 }

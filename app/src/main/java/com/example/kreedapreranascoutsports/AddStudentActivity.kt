@@ -1,70 +1,68 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.net.Uri;
-import android.os.Bundle;
-import android.widget.ArrayAdapter;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.ImageView;
-import android.widget.Spinner;
-import android.widget.Toast;
+import android.net.Uri
+import android.os.Bundle
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.Spinner
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.FirebaseDatabase
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AppCompatActivity;
+class AddStudentActivity : AppCompatActivity() {
 
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
+    private lateinit var studentName: EditText
+    private lateinit var studentAge: EditText
+    private lateinit var studentSport: EditText
 
-public class AddStudentActivity
-        extends AppCompatActivity {
+    private lateinit var categorySpinner: Spinner
 
-    EditText studentName;
-    EditText studentAge;
-    EditText studentSport;
+    private lateinit var saveBtn: Button
+    private lateinit var uploadBtn: Button
 
-    Spinner categorySpinner;
+    private lateinit var studentImage: ImageView
 
-    Button saveBtn, uploadBtn;
+    private var imageUri: Uri? = null
 
-    ImageView studentImage;
+    private lateinit var databaseReference: DatabaseReference
 
-    Uri imageUri;
+    private val imagePicker =
+            registerForActivityResult(ActivityResultContracts.GetContent()) { result ->
 
-    DatabaseReference databaseReference;
+        if (result != null) {
 
-    ActivityResultLauncher<String> imagePicker;
+            imageUri = result
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+            studentImage.setImageURI(result)
+        }
+    }
 
-        setContentView(R.layout.add_student);
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-        studentName =
-                findViewById(R.id.studentName);
+        setContentView(R.layout.add_student)
 
-        studentAge =
-                findViewById(R.id.studentAge);
+        studentName = findViewById(R.id.studentName)
 
-        studentSport =
-                findViewById(R.id.studentSport);
+        studentAge = findViewById(R.id.studentAge)
 
-        categorySpinner =
-                findViewById(R.id.categorySpinner);
+        studentSport = findViewById(R.id.studentSport)
 
-        saveBtn =
-                findViewById(R.id.saveBtn);
+        categorySpinner = findViewById(R.id.categorySpinner)
 
-        uploadBtn =
-                findViewById(R.id.uploadBtn);
+        saveBtn = findViewById(R.id.saveBtn)
 
-        studentImage =
-                findViewById(R.id.studentImage);
+        uploadBtn = findViewById(R.id.uploadBtn)
+
+        studentImage = findViewById(R.id.studentImage)
 
         // SPORTS CATEGORIES
 
-        String[] categories = {
+        val categories = arrayOf(
 
                 "Select Category",
 
@@ -87,115 +85,100 @@ public class AddStudentActivity
                 "Basketball",
 
                 "Volleyball"
+        )
 
-        };
+        val adapter = ArrayAdapter(
+                this,
+                android.R.layout.simple_spinner_dropdown_item,
+                categories
+        )
 
-        ArrayAdapter<String> adapter =
-                new ArrayAdapter<>(
-                        this,
-                        android.R.layout
-                                .simple_spinner_dropdown_item,
-                        categories
-                );
-
-        categorySpinner.setAdapter(adapter);
+        categorySpinner.adapter = adapter
 
         // FIREBASE
 
         databaseReference =
                 FirebaseDatabase.getInstance()
-                        .getReference("Students");
+                        .getReference("Students")
 
         // IMAGE PICKER
 
-        imagePicker =
-                registerForActivityResult(
-                        new ActivityResultContracts.GetContent(),
-                        result -> {
+        uploadBtn.setOnClickListener {
 
-                            if(result != null) {
-
-                                imageUri = result;
-
-                                studentImage
-                                        .setImageURI(result);
-                            }
-                        }
-                );
-
-        uploadBtn.setOnClickListener(v -> {
-
-            imagePicker.launch("image/*");
-        });
+            imagePicker.launch("image/*")
+        }
 
         // SAVE BUTTON
 
-        saveBtn.setOnClickListener(v -> {
+        saveBtn.setOnClickListener {
 
-            String name =
-                    studentName.getText()
-                            .toString();
+            val name =
+                    studentName.text
+                            .toString()
 
-            String age =
-                    studentAge.getText()
-                            .toString();
+            val age =
+                    studentAge.text
+                            .toString()
 
-            String sport =
-                    studentSport.getText()
-                            .toString();
+            val sport =
+                    studentSport.text
+                            .toString()
 
-            String category =
-                    categorySpinner
-                            .getSelectedItem()
-                            .toString();
+            val category =
+                    categorySpinner.selectedItem
+                            .toString()
 
-            if(name.isEmpty()
+            if (name.isEmpty()
                     || age.isEmpty()
                     || sport.isEmpty()
-                    || category.equals("Select Category")) {
+                    || category == "Select Category"
+            ) {
 
                 Toast.makeText(
                         this,
                         "Fill all fields",
                         Toast.LENGTH_SHORT
-                ).show();
+                ).show()
 
             } else {
 
-                String id =
+                val id =
                         databaseReference
                                 .push()
-                                .getKey();
+                                .key
 
-                StudentModel student =
-                        new StudentModel(
-                                name,
-                                age,
-                                sport,
-                                category
-                        );
+                val student = StudentModel(
+                        name,
+                        age,
+                        sport,
+                        category
+                )
 
-                databaseReference
-                        .child(id)
-                        .setValue(student);
+                if (id != null) {
+
+                    databaseReference
+                            .child(id)
+                            .setValue(student)
+                }
 
                 Toast.makeText(
                         this,
                         "Student Added",
                         Toast.LENGTH_SHORT
-                ).show();
+                ).show()
 
-                studentName.setText("");
-                studentAge.setText("");
-                studentSport.setText("");
+                studentName.setText("")
 
-                categorySpinner.setSelection(0);
+                studentAge.setText("")
+
+                studentSport.setText("")
+
+                categorySpinner.setSelection(0)
 
                 studentImage.setImageResource(
-                        android.R.drawable
-                                .ic_menu_gallery
-                );
+                        android.R.drawable.ic_menu_gallery
+                )
             }
-        });
+        }
     }
 }

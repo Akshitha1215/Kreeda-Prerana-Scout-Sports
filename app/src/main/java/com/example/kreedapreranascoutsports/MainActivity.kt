@@ -1,30 +1,68 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.widget.Button;
-import androidx.appcompat.app.AppCompatActivity;
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
-public class MainActivity extends AppCompatActivity {
+class MainActivity : AppCompatActivity() {
 
-    Button studentBtn, teacherBtn;
+    private lateinit var studentBtn: Button
+    private lateinit var teacherBtn: Button
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
 
-        studentBtn = findViewById(R.id.studentBtn);
-        teacherBtn = findViewById(R.id.teacherBtn);
+        // Bottom Navigation
+        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)
 
-        studentBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, StudentLoginActivity.class);
-            startActivity(intent);
-        });
+        // ⭐ LOAD HOME FRAGMENT FIRST (VERY IMPORTANT)
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, HomeFragment())
+            .commit()
 
-        teacherBtn.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, TeacherLoginActivity.class);
-            startActivity(intent);
-        });
+        bottomNav.setOnItemSelectedListener { item ->
+
+            when (item.itemId) {
+
+                R.id.nav_home -> {
+                    supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragmentContainer, HomeFragment())
+                        .commit()
+                    true
+                }
+
+                R.id.nav_leaderboard -> {
+                    supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragmentContainer, LeaderboardFragment())
+                        .commit()
+                    true
+                }
+
+                R.id.nav_analytics -> {
+                    supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragmentContainer, AnalyticsFragment())
+                        .commit()
+                    true
+                }
+
+                R.id.nav_profile -> {
+                    supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragmentContainer, ProfileFragment())
+                        .commit()
+                    true
+                }
+                R.id.nav_teacher -> {
+                    supportFragmentManager.beginTransaction()
+                        .replace(R.id.fragmentContainer, TeacherFragment())
+                        .commit()
+                    true
+                }
+
+                else -> false
+            }
+        }
     }
 }

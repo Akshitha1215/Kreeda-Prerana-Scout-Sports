@@ -1,112 +1,114 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.Toast;
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.FirebaseDatabase
 
-import androidx.appcompat.app.AppCompatActivity;
+class PerformanceInputActivity : AppCompatActivity() {
 
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
+    private lateinit var performanceName: EditText
+    private lateinit var performanceEvent: EditText
+    private lateinit var performanceScore: EditText
+    private lateinit var performanceTiming: EditText
 
-public class PerformanceInputActivity
-        extends AppCompatActivity {
+    private lateinit var savePerformanceBtn: Button
 
-    EditText performanceName;
-    EditText performanceEvent;
-    EditText performanceScore;
-    EditText performanceTiming;
+    private lateinit var databaseReference: DatabaseReference
 
-    Button savePerformanceBtn;
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-    DatabaseReference databaseReference;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        setContentView(
-                R.layout.performance_input
-        );
+        setContentView(R.layout.performance_input)
 
         performanceName =
-                findViewById(R.id.performanceName);
+                findViewById(R.id.performanceName)
 
         performanceEvent =
-                findViewById(R.id.performanceEvent);
+                findViewById(R.id.performanceEvent)
 
         performanceScore =
-                findViewById(R.id.performanceScore);
+                findViewById(R.id.performanceScore)
 
         performanceTiming =
-                findViewById(R.id.performanceTiming);
+                findViewById(R.id.performanceTiming)
 
         savePerformanceBtn =
-                findViewById(R.id.savePerformanceBtn);
+                findViewById(R.id.savePerformanceBtn)
 
         databaseReference =
                 FirebaseDatabase.getInstance()
-                        .getReference("Performance");
+                        .getReference("Performance")
 
-        savePerformanceBtn.setOnClickListener(v -> {
+        savePerformanceBtn.setOnClickListener {
 
-            String name =
-                    performanceName.getText()
-                            .toString();
+            val name =
+                    performanceName.text
+                            .toString()
 
-            String event =
-                    performanceEvent.getText()
-                            .toString();
+            val event =
+                    performanceEvent.text
+                            .toString()
 
-            String score =
-                    performanceScore.getText()
-                            .toString();
+            val score =
+                    performanceScore.text
+                            .toString()
 
-            String timing =
-                    performanceTiming.getText()
-                            .toString();
+            val timing =
+                    performanceTiming.text
+                            .toString()
 
-            if(name.isEmpty()
+            if (name.isEmpty()
                     || event.isEmpty()
                     || score.isEmpty()
-                    || timing.isEmpty()) {
+                    || timing.isEmpty()
+            ) {
 
                 Toast.makeText(
                         this,
                         "Fill all fields",
                         Toast.LENGTH_SHORT
-                ).show();
+                ).show()
 
             } else {
 
-                String id =
-                        databaseReference.push()
-                                .getKey();
+                val id =
+                        databaseReference
+                                .push()
+                                .key
 
-                PerformanceModel performance =
-                        new PerformanceModel(
+                val performance =
+                        PerformanceModel(
                                 name,
                                 event,
                                 score,
                                 timing
-                        );
+                        )
 
-                databaseReference
-                        .child(id)
-                        .setValue(performance);
+                if (id != null) {
+
+                    databaseReference
+                            .child(id)
+                            .setValue(performance)
+                }
 
                 Toast.makeText(
                         this,
                         "Performance Saved",
                         Toast.LENGTH_SHORT
-                ).show();
+                ).show()
 
-                performanceName.setText("");
-                performanceEvent.setText("");
-                performanceScore.setText("");
-                performanceTiming.setText("");
+                performanceName.setText("")
+
+                performanceEvent.setText("")
+
+                performanceScore.setText("")
+
+                performanceTiming.setText("")
             }
-        });
+        }
     }
 }

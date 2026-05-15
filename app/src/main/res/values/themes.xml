@@ -1,9 +1,29 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.KreedaPreranaScoutSports" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 🌟 Main App Theme -->
+    <style name="Theme.KreedaPreranaScoutSports"
+        parent="Theme.Material3.DayNight.NoActionBar">
+
+        <!-- Primary colors -->
+        <item name="colorPrimary">#0D47A1</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+
+        <item name="colorSecondary">#1E88E5</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+
+        <!-- Background -->
+        <item name="android:colorBackground">#0F172A</item>
+
+        <!-- Status bar -->
+        <item name="android:statusBarColor">#0D47A1</item>
+
+        <!-- Navigation bar -->
+        <item name="android:navigationBarColor">#0F172A</item>
+
+        <!-- Text colors -->
+        <item name="android:textColor">#FFFFFF</item>
+
     </style>
 
-    <style name="Theme.KreedaPreranaScoutSports" parent="Base.Theme.KreedaPreranaScoutSports" />
 </resources>

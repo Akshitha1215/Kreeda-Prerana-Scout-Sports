@@ -1,83 +1,78 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.os.Bundle;
-import android.os.SystemClock;
-import android.widget.Button;
-import android.widget.Chronometer;
+import android.os.Bundle
+import android.os.SystemClock
+import android.widget.Button
+import android.widget.Chronometer
+import androidx.appcompat.app.AppCompatActivity
 
-import androidx.appcompat.app.AppCompatActivity;
+class StopwatchActivity : AppCompatActivity() {
 
-public class StopwatchActivity
-        extends AppCompatActivity {
+    private lateinit var chronometer: Chronometer
 
-    Chronometer chronometer;
+    private lateinit var startBtn: Button
+    private lateinit var stopBtn: Button
+    private lateinit var resetBtn: Button
 
-    Button startBtn, stopBtn, resetBtn;
+    private var running = false
 
-    boolean running = false;
+    private var pauseOffset: Long = 0
 
-    long pauseOffset;
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        setContentView(R.layout.stopwatch);
+        setContentView(R.layout.stopwatch)
 
         chronometer =
-                findViewById(R.id.chronometer);
+                findViewById(R.id.chronometer)
 
         startBtn =
-                findViewById(R.id.startBtn);
+                findViewById(R.id.startBtn)
 
         stopBtn =
-                findViewById(R.id.stopBtn);
+                findViewById(R.id.stopBtn)
 
         resetBtn =
-                findViewById(R.id.resetBtn);
+                findViewById(R.id.resetBtn)
 
         // START
 
-        startBtn.setOnClickListener(v -> {
+        startBtn.setOnClickListener {
 
-            if(!running) {
+            if (!running) {
 
-                chronometer.setBase(
-                        SystemClock.elapsedRealtime()
-                                - pauseOffset
-                );
+                chronometer.base =
+                        SystemClock.elapsedRealtime() - pauseOffset
 
-                chronometer.start();
+                chronometer.start()
 
-                running = true;
+                running = true
             }
-        });
+        }
 
         // STOP
 
-        stopBtn.setOnClickListener(v -> {
+        stopBtn.setOnClickListener {
 
-            if(running) {
+            if (running) {
 
-                chronometer.stop();
+                chronometer.stop()
 
                 pauseOffset =
-                        SystemClock.elapsedRealtime()
-                                - chronometer.getBase();
+                        SystemClock.elapsedRealtime() - chronometer.base
 
-                running = false;
+                running = false
             }
-        });
+        }
 
         // RESET
 
-        resetBtn.setOnClickListener(v -> {
+        resetBtn.setOnClickListener {
 
-            chronometer.setBase(
+            chronometer.base =
                     SystemClock.elapsedRealtime()
-            );
 
-            pauseOffset = 0;
-        });
+            pauseOffset = 0
+        }
     }
 }

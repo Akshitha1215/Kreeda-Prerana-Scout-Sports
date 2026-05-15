@@ -1,98 +1,68 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.util.Log;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.Toast;
-import android.widget.TextView;
-import com.google.firebase.auth.FirebaseAuth;
+import android.content.Intent
+import android.os.Bundle
+import android.util.Log
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 
-import androidx.appcompat.app.AppCompatActivity;
+class StudentLoginActivity : AppCompatActivity() {
 
-public class StudentLoginActivity extends AppCompatActivity {
+    private lateinit var emailEditText: EditText
+    private lateinit var passwordEditText: EditText
+    private lateinit var loginBtn: Button
 
-    EditText emailEditText;
-    EditText passwordEditText;
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.student_login)
 
-    Button loginBtn;
+        emailEditText = findViewById(R.id.studentEmail)
+        passwordEditText = findViewById(R.id.studentPassword)
+        loginBtn = findViewById(R.id.studentLoginBtn)
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+        val registerText: TextView = findViewById(R.id.txtRegister)
 
-        setContentView(R.layout.student_login);
+        // 🔹 Go to Register Screen
+        registerText.setOnClickListener {
+            startActivity(
+                Intent(this, StudentRegisterActivity::class.java)
+            )
+        }
 
-        emailEditText =
-                findViewById(R.id.studentEmail);
+        // 🔹 LOGIN BUTTON
+        loginBtn.setOnClickListener {
 
-        passwordEditText =
-                findViewById(R.id.studentPassword);
+            val email = emailEditText.text.toString().trim()
+            val password = passwordEditText.text.toString().trim()
 
-        loginBtn =
-                findViewById(R.id.studentLoginBtn);
+            Log.d("LOGIN", "$email $password")
 
-        TextView registerText =
-                findViewById(R.id.txtRegister);
+            if (email.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
 
-        registerText.setOnClickListener(v -> {
+            // 🔥 FIREBASE AUTH (USING CLEAN MANAGER - STEP 15)
+            FirebaseAuthManager.login(email, password) { success, message ->
 
-            Intent intent =
-                    new Intent(
-                            StudentLoginActivity.this,
-                            StudentRegisterActivity.class
-                    );
+                if (success) {
 
-            startActivity(intent);
+                    Toast.makeText(this, "Login Successful", Toast.LENGTH_SHORT).show()
 
-        });
+                    startActivity(
+                        Intent(this, StudentDashboardActivity::class.java)
+                    )
 
-        loginBtn.setOnClickListener(v -> {
+                    finish()
 
-            String email =
-                    emailEditText.getText()
-                            .toString()
-                            .trim();
+                } else {
 
-            String password =
-                    passwordEditText.getText()
-                            .toString()
-                            .trim();
-
-            Log.d("LOGIN", email + password);
-
-            FirebaseAuth auth = FirebaseAuth.getInstance();
-
-            auth.signInWithEmailAndPassword(email, password)
-                    .addOnCompleteListener(task -> {
-
-                        if (task.isSuccessful()) {
-
-                            Toast.makeText(
-                                    StudentLoginActivity.this,
-                                    "Login Successful",
-                                    Toast.LENGTH_SHORT
-                            ).show();
-
-                            Intent intent =
-                                    new Intent(
-                                            StudentLoginActivity.this,
-                                            StudentDashboardActivity.class
-                                    );
-
-                            startActivity(intent);
-
-                        } else {
-
-                            Toast.makeText(
-                                    StudentLoginActivity.this,
-                                    "Invalid Login",
-                                    Toast.LENGTH_SHORT
-                            ).show();
-                        }
-
-                    });
-        });
+                    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
     }
 }

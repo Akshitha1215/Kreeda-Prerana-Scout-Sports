@@ -1,121 +1,68 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.widget.Button;
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
 
-import androidx.appcompat.app.AppCompatActivity;
+class DashboardActivity : AppCompatActivity() {
 
-public class DashboardActivity extends AppCompatActivity {
+    private lateinit var addStudentBtn: Button
+    private lateinit var viewStudentsBtn: Button
+    private lateinit var leaderboardBtn: Button
+    private lateinit var performanceBtn: Button
+    private lateinit var stopwatchBtn: Button
+    private lateinit var logoutBtn: Button
 
-    Button addStudentBtn;
-    Button viewStudentsBtn;
-    Button leaderboardBtn;
-    Button performanceBtn;
-    Button stopwatchBtn;
-    Button logoutBtn;
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
+        setContentView(R.layout.dashboard)
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+        // 🔹 Bind Views
+        addStudentBtn = findViewById(R.id.addStudentBtn)
+        viewStudentsBtn = findViewById(R.id.viewStudentsBtn)
+        leaderboardBtn = findViewById(R.id.leaderboardBtn)
+        performanceBtn = findViewById(R.id.performanceBtn)
+        stopwatchBtn = findViewById(R.id.stopwatchBtn)
+        logoutBtn = findViewById(R.id.logoutBtn)
 
-        setContentView(R.layout.dashboard);
+        // 🔥 ADD STUDENT
+        addStudentBtn.setOnClickListener {
+            startActivity(Intent(this, AddStudentActivity::class.java))
+        }
 
-        addStudentBtn =
-                findViewById(R.id.addStudentBtn);
+        // 👨‍🎓 VIEW STUDENTS
+        viewStudentsBtn.setOnClickListener {
+            startActivity(Intent(this, ViewStudentsActivity::class.java))
+        }
 
-        viewStudentsBtn =
-                findViewById(R.id.viewStudentsBtn);
+        // 🏆 LEADERBOARD
+        leaderboardBtn.setOnClickListener {
+            startActivity(Intent(this, LeaderboardActivity::class.java))
+        }
 
-        leaderboardBtn =
-                findViewById(R.id.leaderboardBtn);
+        // 📊 PERFORMANCE INPUT
+        performanceBtn.setOnClickListener {
+            startActivity(Intent(this, PerformanceInputActivity::class.java))
+        }
 
-        performanceBtn =
-                findViewById(R.id.performanceBtn);
+        // ⏱ STOPWATCH
+        stopwatchBtn.setOnClickListener {
+            startActivity(Intent(this, StopwatchActivity::class.java))
+        }
 
-        stopwatchBtn =
-                findViewById(R.id.stopwatchBtn);
+        // 🚪 LOGOUT (CLEAN FLOW)
+        logoutBtn.setOnClickListener {
 
-        logoutBtn =
-                findViewById(R.id.logoutBtn);
+            // If Firebase is used, you can also logout like this:
+            // FirebaseAuth.getInstance().signOut()
 
-        // Add Student
+            val intent = Intent(this, MainActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
 
-        addStudentBtn.setOnClickListener(v -> {
-
-            Intent intent =
-                    new Intent(
-                            DashboardActivity.this,
-                            AddStudentActivity.class
-                    );
-
-            startActivity(intent);
-        });
-
-        // View Students
-
-        viewStudentsBtn.setOnClickListener(v -> {
-
-            Intent intent =
-                    new Intent(
-                            DashboardActivity.this,
-                            ViewStudentsActivity.class
-                    );
-
-            startActivity(intent);
-        });
-
-        // Leaderboard
-
-        leaderboardBtn.setOnClickListener(v -> {
-
-            Intent intent =
-                    new Intent(
-                            DashboardActivity.this,
-                            LeaderboardActivity.class
-                    );
-
-            startActivity(intent);
-        });
-
-        // Performance
-
-        performanceBtn.setOnClickListener(v -> {
-
-            Intent intent =
-                    new Intent(
-                            DashboardActivity.this,
-                            PerformanceInputActivity.class
-                    );
-
-            startActivity(intent);
-        });
-
-        stopwatchBtn.setOnClickListener(v -> {
-
-            Intent intent =
-                    new Intent(
-                            DashboardActivity.this,
-                            StopwatchActivity.class
-                    );
-
-            startActivity(intent);
-        });
-
-        // Logout
-
-        logoutBtn.setOnClickListener(v -> {
-
-            Intent intent =
-                    new Intent(
-                            DashboardActivity.this,
-                            MainActivity.class
-                    );
-
-            startActivity(intent);
-
-            finish();
-        });
+            finish()
+        }
     }
 }

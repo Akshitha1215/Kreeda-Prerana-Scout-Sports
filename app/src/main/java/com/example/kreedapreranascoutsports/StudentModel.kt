@@ -1,50 +1,14 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-public class StudentModel {
+data class StudentModel(
 
-    String name;
-    String age;
-    String sport;
-    String category;
+        var name: String = "",
 
-    private String id;
+        var age: String = "",
 
-    public StudentModel() {
+        var sport: String = "",
 
-    }
+        var category: String = "",
 
-    public StudentModel(String name,
-                        String age,
-                        String sport,
-                        String category) {
-
-        this.name = name;
-        this.age = age;
-        this.sport = sport;
-        this.category = category;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getAge() {
-        return age;
-    }
-
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getSport() {
-        return sport;
-    }
-
-    public String getCategory() {
-        return category;
-    }
-}
+        var id: String? = null
+)

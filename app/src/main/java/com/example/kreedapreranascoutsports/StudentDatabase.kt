@@ -1,9 +1,7 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import java.util.ArrayList;
+object StudentDatabase {
 
-public class StudentDatabase {
-
-    public static ArrayList<StudentModel> studentList =
-            new ArrayList<>();
+val studentList =
+        ArrayList<StudentModel>()
 }

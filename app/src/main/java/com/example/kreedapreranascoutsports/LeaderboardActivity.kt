@@ -1,174 +1,208 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.graphics.Color;
-import android.os.Bundle;
-import android.text.Spannable;
-import android.text.SpannableString;
-import android.text.style.ForegroundColorSpan;
-import android.widget.ArrayAdapter;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.ListView;
-import android.widget.Toast;
+import android.graphics.Color
+import android.os.Bundle
+import android.text.Spannable
+import android.text.SpannableString
+import android.text.style.ForegroundColorSpan
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.ListView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
 
-import androidx.appcompat.app.AppCompatActivity;
+class LeaderboardActivity : AppCompatActivity() {
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
+    private lateinit var nameEditText: EditText
+    private lateinit var scoreEditText: EditText
+    private lateinit var addButton: Button
+    private lateinit var leaderboardListView: ListView
 
-public class LeaderboardActivity extends AppCompatActivity {
+    private lateinit var playerList: ArrayList<Player>
+    private lateinit var displayList: ArrayList<SpannableString>
 
-    EditText nameEditText;
-    EditText scoreEditText;
-    Button addButton;
-    ListView leaderboardListView;
+    private lateinit var adapter: ArrayAdapter<SpannableString>
 
-    ArrayList<Player> playerList;
-    ArrayList<SpannableString> displayList;
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-    ArrayAdapter<SpannableString> adapter;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.leaderboard);
+        setContentView(R.layout.leaderboard)
 
         // CONNECT XML IDS
-        nameEditText = findViewById(R.id.nameEditText);
-        scoreEditText = findViewById(R.id.scoreEditText);
-        addButton = findViewById(R.id.addButton);
-        leaderboardListView = findViewById(R.id.leaderboardListView);
+
+        nameEditText =
+            findViewById(R.id.nameEditText)
+
+        scoreEditText =
+            findViewById(R.id.scoreEditText)
+
+        addButton =
+            findViewById(R.id.addButton)
+
+        leaderboardListView =
+            findViewById(R.id.leaderboardListView)
 
         // ARRAY LISTS
-        playerList = new ArrayList<>();
-        displayList = new ArrayList<>();
+
+        playerList = ArrayList()
+
+        displayList = ArrayList()
 
         // ADAPTER
-        adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_list_item_1,
-                displayList
-        );
 
-        leaderboardListView.setAdapter(adapter);
+        adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_list_item_1,
+            displayList
+        )
+
+        leaderboardListView.adapter = adapter
 
         // BUTTON CLICK
-        addButton.setOnClickListener(v -> {
 
-            String name = nameEditText.getText().toString().trim();
-            String scoreText = scoreEditText.getText().toString().trim();
+        addButton.setOnClickListener {
+
+            val name =
+                nameEditText.text
+                    .toString()
+                    .trim()
+
+            val scoreText =
+                scoreEditText.text
+                    .toString()
+                    .trim()
 
             // VALIDATION
+
             if (name.isEmpty() || scoreText.isEmpty()) {
 
                 Toast.makeText(
-                        LeaderboardActivity.this,
-                        "Please enter all fields",
-                        Toast.LENGTH_SHORT
-                ).show();
+                    this,
+                    "Please enter all fields",
+                    Toast.LENGTH_SHORT
+                ).show()
 
             } else {
 
-                int score = Integer.parseInt(scoreText);
+                val score = scoreText.toInt()
 
                 // ADD PLAYER
-                playerList.add(new Player(name, score));
 
-                // ✅ ASCENDING ORDER SORT (LOWEST FIRST)
-                Collections.sort(playerList, new Comparator<Player>() {
-                    @Override
-                    public int compare(Player p1, Player p2) {
-                        return p1.score - p2.score;
-                    }
-                });
+                playerList.add(
+                    Player(name, score)
+                )
+
+                // ASCENDING ORDER SORT (LOWEST FIRST)
+
+                playerList.sortBy { it.score }
 
                 // UPDATE LEADERBOARD
-                updateLeaderboard();
+
+                updateLeaderboard()
 
                 // CLEAR FIELDS
-                nameEditText.setText("");
-                scoreEditText.setText("");
+
+                nameEditText.setText("")
+
+                scoreEditText.setText("")
 
                 Toast.makeText(
-                        LeaderboardActivity.this,
-                        "Added Successfully",
-                        Toast.LENGTH_SHORT
-                ).show();
+                    this,
+                    "Added Successfully",
+                    Toast.LENGTH_SHORT
+                ).show()
             }
-        });
+        }
     }
 
     // UPDATE LEADERBOARD
-    private void updateLeaderboard() {
 
-        displayList.clear();
+    private fun updateLeaderboard() {
 
-        for (int i = 0; i < playerList.size(); i++) {
+        displayList.clear()
 
-            Player player = playerList.get(i);
+        for (i in playerList.indices) {
 
-            String text = (i + 1) + ". " + player.name + "  -  " + player.score;
+            val player = playerList[i]
 
-            SpannableString spannable = new SpannableString(text);
+            val text =
+                "${i + 1}. ${player.name}  -  ${player.score}"
 
-            int start = 3;
-            int end = 3 + player.name.length();
+            val spannable =
+                SpannableString(text)
+
+            val start = 3
+
+            val end =
+                3 + player.name.length
 
             // 1st (LOWEST SCORE) - GREEN
+
             if (i == 0) {
+
                 spannable.setSpan(
-                        new ForegroundColorSpan(Color.parseColor("#4CAF50")),
-                        start,
-                        end,
-                        Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-                );
+                    ForegroundColorSpan(
+                        Color.parseColor("#4CAF50")
+                    ),
+                    start,
+                    end,
+                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
             }
 
             // 2nd - BLUE
+
             else if (i == 1) {
+
                 spannable.setSpan(
-                        new ForegroundColorSpan(Color.parseColor("#2962FF")),
-                        start,
-                        end,
-                        Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-                );
+                    ForegroundColorSpan(
+                        Color.parseColor("#2962FF")
+                    ),
+                    start,
+                    end,
+                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
             }
 
             // 3rd - RED
+
             else if (i == 2) {
+
                 spannable.setSpan(
-                        new ForegroundColorSpan(Color.parseColor("#F44336")),
-                        start,
-                        end,
-                        Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-                );
+                    ForegroundColorSpan(
+                        Color.parseColor("#F44336")
+                    ),
+                    start,
+                    end,
+                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
             }
 
             // OTHERS - BLACK
+
             else {
+
                 spannable.setSpan(
-                        new ForegroundColorSpan(Color.parseColor("#000000")),
-                        start,
-                        end,
-                        Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-                );
+                    ForegroundColorSpan(
+                        Color.parseColor("#000000")
+                    ),
+                    start,
+                    end,
+                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                )
             }
 
-            displayList.add(spannable);
+            displayList.add(spannable)
         }
 
-        adapter.notifyDataSetChanged();
+        adapter.notifyDataSetChanged()
     }
 
     // PLAYER CLASS
-    class Player {
-        String name;
-        int score;
 
-        Player(String name, int score) {
-            this.name = name;
-            this.score = score;
-        }
-    }
+    data class Player(
+        val name: String,
+        val score: Int
+    )
 }

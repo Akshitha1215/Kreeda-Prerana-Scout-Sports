@@ -1,71 +1,66 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.widget.Button;
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
 
-import androidx.appcompat.app.AppCompatActivity;
+class StudentDashboardActivity : AppCompatActivity() {
 
-public class StudentDashboardActivity
-        extends AppCompatActivity {
+    private lateinit var leaderboardBtn: Button
+    private lateinit var stopwatchBtn: Button
+    private lateinit var logoutBtn: Button
 
-    Button leaderboardBtn;
-    Button stopwatchBtn;
-    Button logoutBtn;
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-
-        setContentView(
-                R.layout.student_dashboard
-        );
+        setContentView(R.layout.student_dashboard)
 
         leaderboardBtn =
-                findViewById(R.id.leaderboardBtn);
+                findViewById(R.id.leaderboardBtn)
 
         stopwatchBtn =
-                findViewById(R.id.stopwatchBtn);
+                findViewById(R.id.stopwatchBtn)
 
         logoutBtn =
-                findViewById(R.id.logoutBtn);
+                findViewById(R.id.logoutBtn)
 
         // Leaderboard
 
-        leaderboardBtn.setOnClickListener(v -> {
+        leaderboardBtn.setOnClickListener {
 
             startActivity(
-                    new Intent(
-                            StudentDashboardActivity.this,
-                            LeaderboardActivity.class
-                    )
-            );
-        });
+                    Intent(
+                            this,
+                            LeaderboardActivity::class.java
+                )
+            )
+        }
 
         // Stopwatch
 
-        stopwatchBtn.setOnClickListener(v -> {
+        stopwatchBtn.setOnClickListener {
 
             startActivity(
-                    new Intent(
-                            StudentDashboardActivity.this,
-                            StopwatchActivity.class
-                    )
-            );
-        });
+                    Intent(
+                            this,
+                            StopwatchActivity::class.java
+                )
+            )
+        }
 
         // Logout
 
-        logoutBtn.setOnClickListener(v -> {
+        logoutBtn.setOnClickListener {
 
             startActivity(
-                    new Intent(
-                            StudentDashboardActivity.this,
-                            MainActivity.class
-                    )
-            );
+                    Intent(
+                            this,
+                            MainActivity::class.java
+                )
+            )
 
-            finish();
-        });
+            finish()
+        }
     }
 }

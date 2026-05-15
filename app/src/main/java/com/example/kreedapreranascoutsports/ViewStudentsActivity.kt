@@ -1,196 +1,184 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.widget.EditText;
-import android.widget.ListView;
-import android.widget.Toast;
+import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
+import android.widget.EditText
+import android.widget.ListView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.database.*
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
+class ViewStudentsActivity : AppCompatActivity() {
 
-import com.google.firebase.database.DataSnapshot;
-import com.google.firebase.database.DatabaseError;
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
-import com.google.firebase.database.ValueEventListener;
+    private lateinit var listView: ListView
 
-import java.util.ArrayList;
+    private lateinit var searchStudent: EditText
 
-public class ViewStudentsActivity
-        extends AppCompatActivity {
+    private lateinit var studentList: ArrayList<StudentModel>
 
-    ListView listView;
+    private lateinit var filteredList: ArrayList<StudentModel>
 
-    EditText searchStudent;
+    private lateinit var databaseReference: DatabaseReference
 
-    ArrayList<StudentModel> studentList;
+    private lateinit var adapter: StudentAdapter
 
-    ArrayList<StudentModel> filteredList;
-
-    DatabaseReference databaseReference;
-
-    StudentAdapter adapter;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
         setContentView(
                 R.layout.activity_view_students
-        );
+        )
 
         // FIND VIEWS
 
         listView =
-                findViewById(R.id.listView);
+                findViewById(R.id.listView)
 
         searchStudent =
-                findViewById(R.id.searchStudent);
+                findViewById(R.id.searchStudent)
 
         // ARRAY LISTS
 
-        studentList = new ArrayList<>();
+        studentList = ArrayList()
 
-        filteredList = new ArrayList<>();
+        filteredList = ArrayList()
 
         // FIREBASE DATABASE
 
         databaseReference =
                 FirebaseDatabase.getInstance()
-                        .getReference("Students");
+                        .getReference("Students")
 
         // LOAD STUDENTS
 
-        loadStudents();
+        loadStudents()
 
         // SEARCH FUNCTION
 
         searchStudent.addTextChangedListener(
-                new TextWatcher() {
+                object : TextWatcher {
 
-                    @Override
-                    public void beforeTextChanged(
-                            CharSequence s,
-                            int start,
-                            int count,
-                            int after) {
+            override fun beforeTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    count: Int,
+                    after: Int
+                ) {
+            }
 
-                    }
+            override fun onTextChanged(
+                    s: CharSequence?,
+                    start: Int,
+                    before: Int,
+                    count: Int
+                ) {
 
-                    @Override
-                    public void onTextChanged(
-                            CharSequence s,
-                            int start,
-                            int before,
-                            int count) {
+                filterStudents(
+                        s.toString()
+                )
+            }
 
-                        filterStudents(
-                                s.toString()
-                        );
-                    }
-
-                    @Override
-                    public void afterTextChanged(
-                            Editable s) {
-
-                    }
-                }
-        );
+            override fun afterTextChanged(
+                    s: Editable?
+                ) {
+            }
+        }
+        )
     }
 
     // LOAD STUDENTS FROM FIREBASE
 
-    private void loadStudents() {
+    private fun loadStudents() {
 
         databaseReference.addValueEventListener(
-                new ValueEventListener() {
+                object : ValueEventListener {
 
-                    @Override
-                    public void onDataChange(
-                            @NonNull DataSnapshot snapshot) {
+            override fun onDataChange(
+                    snapshot: DataSnapshot
+                ) {
 
-                        // CLEAR OLD DATA
+                // CLEAR OLD DATA
 
-                        studentList.clear();
+                studentList.clear()
 
-                        // GET FIREBASE DATA
+                // GET FIREBASE DATA
 
-                        for (DataSnapshot dataSnapshot
-                                : snapshot.getChildren()) {
+                for (dataSnapshot in snapshot.children) {
 
-                            StudentModel student =
-                                    dataSnapshot.getValue(
-                                            StudentModel.class
-                                    );
+                    val student =
+                            dataSnapshot.getValue(
+                                    StudentModel::class.java
+                            )
 
-                            // NULL CHECK
+                    // NULL CHECK
 
-                            if (student != null) {
+                    if (student != null) {
 
-                                // SAVE FIREBASE ID
-                                student.setId(
-                                        dataSnapshot.getKey()
-                                );
+                        // SAVE FIREBASE ID
 
-                                // ADD TO LIST
-                                studentList.add(student);
-                            }
-                        }
+                        student.id =
+                                dataSnapshot.key
 
-                        // COPY TO FILTER LIST
+                        // ADD TO LIST
 
-                        filteredList.clear();
-
-                        filteredList.addAll(studentList);
-
-                        // SET ADAPTER
-
-                        adapter =
-                                new StudentAdapter(
-                                        ViewStudentsActivity.this,
-                                        filteredList
-                                );
-
-                        listView.setAdapter(adapter);
-                    }
-
-                    @Override
-                    public void onCancelled(
-                            @NonNull DatabaseError error) {
-
-                        Toast.makeText(
-                                ViewStudentsActivity.this,
-                                "Failed to Load Students",
-                                Toast.LENGTH_SHORT
-                        ).show();
+                        studentList.add(student)
                     }
                 }
-        );
+
+                // COPY TO FILTER LIST
+
+                filteredList.clear()
+
+                filteredList.addAll(studentList)
+
+                // SET ADAPTER
+
+                adapter =
+                        StudentAdapter(
+                                this@ViewStudentsActivity,
+                filteredList
+                        )
+
+                listView.adapter = adapter
+            }
+
+            override fun onCancelled(
+                    error: DatabaseError
+                ) {
+
+                Toast.makeText(
+                        this@ViewStudentsActivity,
+                "Failed to Load Students",
+                        Toast.LENGTH_SHORT
+                    ).show()
+            }
+        }
+        )
     }
 
     // FILTER METHOD
 
-    private void filterStudents(String text) {
+    private fun filterStudents(text: String) {
 
-        filteredList.clear();
+        filteredList.clear()
 
-        for (StudentModel student
-                : studentList) {
+        for (student in studentList) {
 
-            if (student.getName()
-                    .toLowerCase()
-                    .contains(
-                            text.toLowerCase()
-                    )) {
+            if (
+                    student.name
+                            .lowercase()
+                            .contains(
+                                    text.lowercase()
+                            )
+            ) {
 
-                filteredList.add(student);
+                filteredList.add(student)
             }
         }
 
         // REFRESH LIST
 
-        adapter.notifyDataSetChanged();
+        adapter.notifyDataSetChanged()
     }
 }

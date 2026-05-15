@@ -1,125 +1,98 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.app.Activity;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.widget.ArrayAdapter;
-import android.widget.Button;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.app.Activity
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.TextView
+import android.widget.Toast
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.FirebaseDatabase
 
+class StudentAdapter(
+        private val context: Activity,
+        private val studentList: List<StudentModel>
+) : ArrayAdapter<StudentModel>(
+context,
+R.layout.student_item,
+studentList
+) {
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+override fun getView(
+        position: Int,
+        convertView: View?,
+        parent: ViewGroup
+): View {
 
-import com.google.firebase.database.DatabaseReference;
-import com.google.firebase.database.FirebaseDatabase;
+    val inflater: LayoutInflater =
+            context.layoutInflater
 
-import java.util.List;
+    val view: View =
+            inflater.inflate(
+                    R.layout.student_item,
+                    null,
+                    true
+            )
 
+    // FIND VIEWS
 
+    val nameText: TextView =
+            view.findViewById(R.id.nameText)
 
-public class StudentAdapter
-        extends ArrayAdapter<StudentModel> {
+    val ageText: TextView =
+            view.findViewById(R.id.ageText)
 
-    Activity context;
+    val sportText: TextView =
+            view.findViewById(R.id.sportText)
 
-    List<StudentModel> studentList;
+    val categoryText: TextView =
+            view.findViewById(R.id.categoryText)
 
-    public StudentAdapter(Activity context,
-                          List<StudentModel> studentList) {
+    val btnDelete: Button =
+            view.findViewById(R.id.btnDelete)
 
-        super(context,
-                R.layout.student_item,
-                studentList);
+    // GET CURRENT STUDENT
 
-        this.context = context;
+    val student =
+            studentList[position]
 
-        this.studentList = studentList;
+    // SET DATA
+
+    nameText.text =
+            "Name : ${student.name}"
+
+    ageText.text =
+            "Age : ${student.age}"
+
+    sportText.text =
+            "Sport : ${student.sport}"
+
+    categoryText.text =
+            "Category : ${student.category}"
+
+    // DELETE BUTTON CLICK
+
+    btnDelete.setOnClickListener {
+
+        val reference: DatabaseReference =
+                FirebaseDatabase.getInstance()
+                        .getReference("Students")
+
+        student.id?.let {
+
+            reference.child(it)
+                    .removeValue()
+
+            Toast.makeText(
+                    context,
+                    "Student Deleted",
+                    Toast.LENGTH_SHORT
+            ).show()
+        }
     }
 
-    @NonNull
-    @Override
-    public View getView(int position,
-                        @Nullable View convertView,
-                        @NonNull ViewGroup parent) {
-
-        LayoutInflater inflater =
-                context.getLayoutInflater();
-
-        View view =
-                inflater.inflate(
-                        R.layout.student_item,
-                        null,
-                        true
-                );
-
-        // FIND VIEWS
-
-        TextView nameText =
-                view.findViewById(R.id.nameText);
-
-        TextView ageText =
-                view.findViewById(R.id.ageText);
-
-        TextView sportText =
-                view.findViewById(R.id.sportText);
-
-        TextView categoryText =
-                view.findViewById(R.id.categoryText);
-
-        Button btnDelete =
-                view.findViewById(R.id.btnDelete);
-
-        // GET CURRENT STUDENT
-
-        StudentModel student =
-                studentList.get(position);
-
-        // SET DATA
-
-        nameText.setText(
-                "Name : "
-                        + student.getName()
-        );
-
-        ageText.setText(
-                "Age : "
-                        + student.getAge()
-        );
-
-        sportText.setText(
-                "Sport : "
-                        + student.getSport()
-        );
-
-        categoryText.setText(
-                "Category : "
-                        + student.getCategory()
-        );
-
-        // DELETE BUTTON CLICK
-
-        btnDelete.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-
-                DatabaseReference reference =
-                        FirebaseDatabase.getInstance()
-                                .getReference("Students");
-
-                reference.child(student.getId())
-                        .removeValue();
-
-                Toast.makeText(
-                        context,
-                        "Student Deleted",
-                        Toast.LENGTH_SHORT
-                ).show();
-            }
-        });
-
-        return view;
-    }
+    return view
+}
 }

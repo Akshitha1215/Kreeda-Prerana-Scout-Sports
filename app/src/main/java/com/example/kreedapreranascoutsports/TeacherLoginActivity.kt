@@ -1,111 +1,108 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.content.Intent;
-import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.TextView;
-import android.widget.Toast;
+import android.content.Intent
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
 
-import androidx.appcompat.app.AppCompatActivity;
+class TeacherLoginActivity : AppCompatActivity() {
 
-import com.google.firebase.auth.FirebaseAuth;
+    private lateinit var emailEditText: EditText
+    private lateinit var passwordEditText: EditText
 
-public class TeacherLoginActivity extends AppCompatActivity {
+    private lateinit var loginBtn: Button
 
-    EditText emailEditText, passwordEditText;
-    Button loginBtn;
+    private lateinit var auth: FirebaseAuth
 
-    FirebaseAuth auth;
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
+        setContentView(R.layout.teacher_login)
 
-        setContentView(R.layout.teacher_login);
-
-        auth = FirebaseAuth.getInstance();
+        auth = FirebaseAuth.getInstance()
 
         emailEditText =
-                findViewById(R.id.teacherEmail);
+                findViewById(R.id.teacherEmail)
 
         passwordEditText =
-                findViewById(R.id.teacherPassword);
+                findViewById(R.id.teacherPassword)
 
         loginBtn =
-                findViewById(R.id.teacherLoginBtn);
+                findViewById(R.id.teacherLoginBtn)
 
-        TextView registerText =
-                findViewById(R.id.teacherRegisterText);
+        val registerText: TextView =
+                findViewById(R.id.teacherRegisterText)
 
-        registerText.setOnClickListener(v -> {
+        // REGISTER PAGE
 
-            Intent intent =
-                    new Intent(
-                            TeacherLoginActivity.this,
-                            TeacherRegisterActivity.class
-                    );
+        registerText.setOnClickListener {
 
-            startActivity(intent);
+            val intent = Intent(
+                    this,
+                    TeacherRegisterActivity::class.java
+            )
 
-        });
+            startActivity(intent)
+        }
 
-        loginBtn.setOnClickListener(v -> {
+        // LOGIN BUTTON
 
-            String email =
-                    emailEditText.getText()
+        loginBtn.setOnClickListener {
+
+            val email =
+                    emailEditText.text
                             .toString()
-                            .trim();
+                            .trim()
 
-            String password =
-                    passwordEditText.getText()
+            val password =
+                    passwordEditText.text
                             .toString()
-                            .trim();
+                            .trim()
 
-            if(email.isEmpty() || password.isEmpty()) {
+            if (email.isEmpty() || password.isEmpty()) {
 
                 Toast.makeText(
-                        TeacherLoginActivity.this,
+                        this,
                         "Enter all fields",
                         Toast.LENGTH_SHORT
-                ).show();
+                ).show()
 
             } else {
 
-                auth.signInWithEmailAndPassword(email, password)
-                        .addOnCompleteListener(task -> {
+                auth.signInWithEmailAndPassword(
+                        email,
+                        password
+                ).addOnCompleteListener { task ->
 
-                            if(task.isSuccessful()) {
+                    if (task.isSuccessful) {
 
-                                Toast.makeText(
-                                        TeacherLoginActivity.this,
-                                        "Teacher Login Successful",
-                                        Toast.LENGTH_SHORT
-                                ).show();
+                        Toast.makeText(
+                                this,
+                                "Teacher Login Successful",
+                                Toast.LENGTH_SHORT
+                        ).show()
 
-                                Intent intent =
-                                        new Intent(
-                                                TeacherLoginActivity.this,
-                                                TeacherDashboardActivity.class
-                                        );
+                        val intent = Intent(
+                                this,
+                                TeacherDashboardActivity::class.java
+                        )
 
-                                startActivity(intent);
+                        startActivity(intent)
 
-                            } else {
+                    } else {
 
-                                Toast.makeText(
-                                        TeacherLoginActivity.this,
-                                        "Invalid Teacher Login",
-                                        Toast.LENGTH_SHORT
-                                ).show();
-
-                            }
-
-                        });
-
+                        Toast.makeText(
+                                this,
+                                "Invalid Teacher Login",
+                                Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
             }
-
-        });
-
+        }
     }
 }

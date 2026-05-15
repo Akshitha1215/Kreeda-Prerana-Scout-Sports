@@ -1,77 +1,84 @@
-package com.example.kreedapreranascoutsports;
+package com.example.kreedapreranascoutsports
 
-import android.os.Bundle;
-import android.widget.Button;
-import android.widget.EditText;
-import android.widget.Toast;
+import android.os.Bundle
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
 
-import androidx.appcompat.app.AppCompatActivity;
+class TeacherRegisterActivity : AppCompatActivity() {
 
-import com.google.firebase.auth.FirebaseAuth;
+    private lateinit var emailEditText: EditText
+    private lateinit var passwordEditText: EditText
 
-public class TeacherRegisterActivity extends AppCompatActivity {
+    private lateinit var registerBtn: Button
 
-    EditText emailEditText, passwordEditText;
-    Button registerBtn;
+    private lateinit var auth: FirebaseAuth
 
-    FirebaseAuth auth;
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
 
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_teacher_register);
+        setContentView(R.layout.activity_teacher_register)
 
-        auth = FirebaseAuth.getInstance();
+        auth = FirebaseAuth.getInstance()
 
-        emailEditText = findViewById(R.id.teacherEmail);
-        passwordEditText = findViewById(R.id.teacherPassword);
-        registerBtn = findViewById(R.id.teacherRegisterBtn);
+        emailEditText =
+                findViewById(R.id.teacherEmail)
 
-        registerBtn.setOnClickListener(v -> {
+        passwordEditText =
+                findViewById(R.id.teacherPassword)
 
-            String email = emailEditText.getText()
-                    .toString()
-                    .trim();
+        registerBtn =
+                findViewById(R.id.teacherRegisterBtn)
 
-            String password = passwordEditText.getText()
-                    .toString()
-                    .trim();
+        registerBtn.setOnClickListener {
 
-            if(email.isEmpty() || password.isEmpty()) {
+            val email =
+                    emailEditText.text
+                            .toString()
+                            .trim()
+
+            val password =
+                    passwordEditText.text
+                            .toString()
+                            .trim()
+
+            if (email.isEmpty() || password.isEmpty()) {
 
                 Toast.makeText(
-                        TeacherRegisterActivity.this,
+                        this,
                         "Enter all fields",
                         Toast.LENGTH_SHORT
-                ).show();
+                ).show()
 
             } else {
 
-                auth.createUserWithEmailAndPassword(email, password)
-                        .addOnCompleteListener(task -> {
+                auth.createUserWithEmailAndPassword(
+                        email,
+                        password
+                ).addOnCompleteListener { task ->
 
-                            if(task.isSuccessful()) {
+                    if (task.isSuccessful) {
 
-                                Toast.makeText(
-                                        TeacherRegisterActivity.this,
-                                        "Teacher Registered Successfully",
-                                        Toast.LENGTH_SHORT
-                                ).show();
+                        Toast.makeText(
+                                this,
+                                "Teacher Registered Successfully",
+                                Toast.LENGTH_SHORT
+                        ).show()
 
-                                finish();
+                        finish()
 
-                            } else {
+                    } else {
 
-                                Toast.makeText(
-                                        TeacherRegisterActivity.this,
-                                        task.getException().getMessage(),
-                                        Toast.LENGTH_SHORT
-                                ).show();
-                            }
-
-                        });
+                        Toast.makeText(
+                                this,
+                                task.exception?.message,
+                                Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
             }
-
-        });
+        }
     }
 }
