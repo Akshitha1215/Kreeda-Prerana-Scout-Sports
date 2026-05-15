@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "480913754569",
+    "firebase_url": "https://kreedapreranascoutsports-default-rtdb.firebaseio.com",
+    "project_id": "kreedapreranascoutsports",
+    "storage_bucket": "kreedapreranascoutsports.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:480913754569:android:c76b375dda9da6e1fb0018",
+        "android_client_info": {
+          "package_name": "com.example.kreedapreranascoutsports"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "480913754569-n7ajk61ju563uri01u310vnh64it8q27.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.kreedapreranascoutsports",
+            "certificate_hash": "3f61b328dd593770e86910536175da516e1613d2"
+          }
+        },
+        {
+          "client_id": "480913754569-ks03rlpsmpjb58rlrp5dsa09k64vf189.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCNSnsj5F9GxJFfUDTvzwMzWM4Xtjt45io"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "480913754569-ks03rlpsmpjb58rlrp5dsa09k64vf189.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
