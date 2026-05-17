@@ -1,6 +1,8 @@
 package com.example.kreedapreranascoutsports
 
 data class Student(
-    val name: String = "",
-    val score: Int = 0
+    var name: String = "",
+    var score: Int = 0,
+    var sport: String = "",
+    var id: String = ""
 )

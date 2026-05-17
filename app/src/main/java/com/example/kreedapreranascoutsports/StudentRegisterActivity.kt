@@ -1,5 +1,6 @@
 package com.example.kreedapreranascoutsports
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -9,10 +10,10 @@ import com.google.firebase.auth.FirebaseAuth
 
 class StudentRegisterActivity : AppCompatActivity() {
 
-    private lateinit var emailEditText: EditText
-    private lateinit var passwordEditText: EditText
-
-    private lateinit var registerBtn: Button
+    private lateinit var etName: EditText
+    private lateinit var etEmail: EditText
+    private lateinit var etPassword: EditText
+    private lateinit var btnRegister: Button
 
     private lateinit var auth: FirebaseAuth
 
@@ -21,64 +22,79 @@ class StudentRegisterActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_student_register)
 
+        etName =
+            findViewById(R.id.etName)
+
+        etEmail =
+            findViewById(R.id.etEmail)
+
+        etPassword =
+            findViewById(R.id.etPassword)
+
+        btnRegister =
+            findViewById(R.id.btnRegister)
+
         auth = FirebaseAuth.getInstance()
 
-        emailEditText =
-                findViewById(R.id.etEmail)
+        btnRegister.setOnClickListener {
 
-        passwordEditText =
-                findViewById(R.id.etPassword)
+            registerStudent()
+        }
+    }
 
-        registerBtn =
-                findViewById(R.id.btnRegister)
+    private fun registerStudent() {
 
-        registerBtn.setOnClickListener {
+        val name =
+            etName.text.toString().trim()
 
-            val email =
-                    emailEditText.text
-                            .toString()
-                            .trim()
+        val email =
+            etEmail.text.toString().trim()
 
-            val password =
-                    passwordEditText.text
-                            .toString()
-                            .trim()
+        val password =
+            etPassword.text.toString().trim()
 
-            if (email.isEmpty() || password.isEmpty()) {
+        if (name.isEmpty()
+            || email.isEmpty()
+            || password.isEmpty()
+        ) {
+
+            Toast.makeText(
+                this,
+                "Enter all fields",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
+        auth.createUserWithEmailAndPassword(
+            email,
+            password
+        )
+            .addOnSuccessListener {
 
                 Toast.makeText(
-                        this,
-                        "Enter all fields",
-                        Toast.LENGTH_SHORT
+                    this,
+                    "Student Registered Successfully",
+                    Toast.LENGTH_SHORT
                 ).show()
 
-            } else {
+                startActivity(
+                    Intent(
+                        this,
+                        StudentLoginActivity::class.java
+                    )
+                )
 
-                auth.createUserWithEmailAndPassword(
-                        email,
-                        password
-                ).addOnCompleteListener { task ->
-
-                    if (task.isSuccessful) {
-
-                        Toast.makeText(
-                                this,
-                                "Registration Successful",
-                                Toast.LENGTH_SHORT
-                        ).show()
-
-                        finish()
-
-                    } else {
-
-                        Toast.makeText(
-                                this,
-                                task.exception?.message,
-                                Toast.LENGTH_SHORT
-                        ).show()
-                    }
-                }
+                finish()
             }
-        }
+            .addOnFailureListener {
+
+                Toast.makeText(
+                    this,
+                    it.message,
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
     }
 }

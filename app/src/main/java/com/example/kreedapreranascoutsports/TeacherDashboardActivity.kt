@@ -5,199 +5,140 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.cardview.widget.CardView
-import com.google.firebase.database.*
+import com.google.firebase.database.DataSnapshot
+import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.DatabaseReference
+import com.google.firebase.database.FirebaseDatabase
+import com.google.firebase.database.ValueEventListener
 
 class TeacherDashboardActivity : AppCompatActivity() {
 
-    private lateinit var addStudentCard: CardView
+    private lateinit var tvTotalStudents: TextView
+    private lateinit var tvPerformance: TextView
 
-    private lateinit var viewStudentCard: CardView
-
-    private lateinit var performanceCard: CardView
-
-    private lateinit var leaderboardCard: CardView
-
-    private lateinit var analyticsCard: CardView
-
-    private lateinit var logoutCard: CardView
-
-    private lateinit var analyticsBtn: Button
-
-    // DASHBOARD COUNTS
-
-    private lateinit var athletesCount: TextView
-
-    private lateinit var trialsCount: TextView
-
-    private lateinit var badgesCount: TextView
+    private lateinit var database: DatabaseReference
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setContentView(R.layout.teacher_dashboard)
+        setContentView(R.layout.activity_teacher_dashboard)
 
-        // CONNECT XML IDS
+        tvTotalStudents =
+            findViewById(R.id.tvTotalStudents)
 
-        addStudentCard =
-            findViewById(R.id.addStudentCard)
+        tvPerformance =
+            findViewById(R.id.tvPerformance)
 
-        viewStudentCard =
-            findViewById(R.id.viewStudentCard)
+        database = FirebaseDatabase
+            .getInstance()
+            .getReference("leaderboard")
 
-        performanceCard =
-            findViewById(R.id.performanceCard)
+        loadDashboardData()
 
-        leaderboardCard =
-            findViewById(R.id.leaderboardCard)
+        findViewById<Button>(R.id.btnLeaderboard)
+            .setOnClickListener {
 
-        analyticsCard =
-            findViewById(R.id.analyticsCard)
-
-        logoutCard =
-            findViewById(R.id.logoutCard)
-
-        analyticsBtn =
-            findViewById(R.id.analyticsBtn)
-
-        // COUNT TEXTVIEWS
-
-        athletesCount =
-            findViewById(R.id.athletesCount)
-
-        trialsCount =
-            findViewById(R.id.trialsCount)
-
-        badgesCount =
-            findViewById(R.id.badgesCount)
-
-        // LOAD COUNTS
-
-        loadDashboardCounts()
-
-        // ADD STUDENT
-
-        addStudentCard.setOnClickListener {
-
-            startActivity(
-                Intent(
-                    this,
-                    AddStudentActivity::class.java
+                startActivity(
+                    Intent(
+                        this,
+                        LeaderboardActivity::class.java
+                    )
                 )
-            )
-        }
+            }
 
-        // VIEW STUDENTS
+        findViewById<Button>(R.id.btnAttendance)
+            .setOnClickListener {
 
-        viewStudentCard.setOnClickListener {
-
-            startActivity(
-                Intent(
-                    this,
-                    ViewStudentsActivity::class.java
+                startActivity(
+                    Intent(
+                        this,
+                        AttendanceActivity::class.java
+                    )
                 )
-            )
-        }
+            }
 
-        // PERFORMANCE
+        findViewById<Button>(R.id.btnEvents)
+            .setOnClickListener {
 
-        performanceCard.setOnClickListener {
-
-            startActivity(
-                Intent(
-                    this,
-                    PerformanceInputActivity::class.java
+                startActivity(
+                    Intent(
+                        this,
+                        EventActivity::class.java
+                    )
                 )
-            )
-        }
+            }
 
-        // LEADERBOARD
+        findViewById<Button>(R.id.btnAnalytics)
+            .setOnClickListener {
 
-        leaderboardCard.setOnClickListener {
-
-            startActivity(
-                Intent(
-                    this,
-                    LeaderboardActivity::class.java
+                startActivity(
+                    Intent(
+                        this,
+                        AnalyticsActivity::class.java
+                    )
                 )
-            )
-        }
+            }
 
-        // ANALYTICS
+        findViewById<Button>(R.id.btnLogout)
+            .setOnClickListener {
 
-        analyticsCard.setOnClickListener {
-
-            startActivity(
-                Intent(
-                    this,
-                    AnalyticsActivity::class.java
-                )
-            )
-        }
-
-        analyticsBtn.setOnClickListener {
-
-            startActivity(
-                Intent(
-                    this,
-                    AnalyticsActivity::class.java
-                )
-            )
-        }
-
-        // LOGOUT
-
-        logoutCard.setOnClickListener {
-
-            startActivity(
-                Intent(
-                    this,
-                    MainActivity::class.java
-                )
-            )
-
-            finish()
-        }
+                finish()
+            }
     }
 
-    // LOAD DASHBOARD COUNTS
+    private fun loadDashboardData() {
 
-    private fun loadDashboardCounts() {
+        database.addValueEventListener(
+            object : ValueEventListener {
 
-        // ATHLETES COUNT
+                override fun onDataChange(
+                    snapshot: DataSnapshot
+                ) {
 
-        FirebaseDatabase.getInstance()
-            .getReference("Students")
-            .addValueEventListener(object : ValueEventListener {
+                    val studentList =
+                        ArrayList<Student>()
 
-                override fun onDataChange(snapshot: DataSnapshot) {
+                    for (data in snapshot.children) {
 
-                    athletesCount.text =
-                        snapshot.childrenCount.toString()
+                        val student =
+                            data.getValue(
+                                Student::class.java
+                            )
+
+                        if (student != null) {
+
+                            studentList.add(student)
+                        }
+                    }
+
+                    val totalStudents =
+                        studentList.size
+
+                    val averageScore =
+                        if (studentList.isNotEmpty()) {
+
+                            studentList.map {
+                                it.score
+                            }.average()
+
+                        } else {
+
+                            0.0
+                        }
+
+                    tvTotalStudents.text =
+                        totalStudents.toString()
+
+                    tvPerformance.text =
+                        "%.1f%%".format(averageScore)
                 }
 
-                override fun onCancelled(error: DatabaseError) {
+                override fun onCancelled(
+                    error: DatabaseError
+                ) {
+
                 }
-            })
-
-        // TRIALS COUNT
-
-        FirebaseDatabase.getInstance()
-            .getReference("Performance")
-            .addValueEventListener(object : ValueEventListener {
-
-                override fun onDataChange(snapshot: DataSnapshot) {
-
-                    trialsCount.text =
-                        snapshot.childrenCount.toString()
-                }
-
-                override fun onCancelled(error: DatabaseError) {
-                }
-            })
-
-        // BADGES COUNT
-
-        badgesCount.text = "0"
+            }
+        )
     }
 }

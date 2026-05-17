@@ -1,98 +1,100 @@
 package com.example.kreedapreranascoutsports
 
-import android.app.Activity
+import android.graphics.Color
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ArrayAdapter
-import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
-import com.google.firebase.database.DatabaseReference
-import com.google.firebase.database.FirebaseDatabase
+import androidx.cardview.widget.CardView
+import androidx.recyclerview.widget.RecyclerView
 
 class StudentAdapter(
-        private val context: Activity,
-        private val studentList: List<StudentModel>
-) : ArrayAdapter<StudentModel>(
-context,
-R.layout.student_item,
-studentList
-) {
+    private val studentList: List<Student>
+) : RecyclerView.Adapter<StudentAdapter.StudentViewHolder>() {
 
-override fun getView(
-        position: Int,
-        convertView: View?,
-        parent: ViewGroup
-): View {
+    class StudentViewHolder(itemView: View)
+        : RecyclerView.ViewHolder(itemView) {
 
-    val inflater: LayoutInflater =
-            context.layoutInflater
+        val tvRank: TextView =
+            itemView.findViewById(R.id.tvRank)
 
-    val view: View =
-            inflater.inflate(
-                    R.layout.student_item,
-                    null,
-                    true
+        val tvName: TextView =
+            itemView.findViewById(R.id.tvName)
+
+        val tvSport: TextView =
+            itemView.findViewById(R.id.tvSport)
+
+        val tvScore: TextView =
+            itemView.findViewById(R.id.tvScore)
+
+        val mainLayout: LinearLayout =
+            itemView.findViewById(R.id.mainLayout)
+    }
+
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): StudentViewHolder {
+
+        val view = LayoutInflater.from(parent.context)
+            .inflate(
+                R.layout.student_item,
+                parent,
+                false
             )
 
-    // FIND VIEWS
+        return StudentViewHolder(view)
+    }
 
-    val nameText: TextView =
-            view.findViewById(R.id.nameText)
+    override fun onBindViewHolder(
+        holder: StudentViewHolder,
+        position: Int
+    ) {
 
-    val ageText: TextView =
-            view.findViewById(R.id.ageText)
+        val student = studentList[position]
 
-    val sportText: TextView =
-            view.findViewById(R.id.sportText)
+        val rank = position + 1
 
-    val categoryText: TextView =
-            view.findViewById(R.id.categoryText)
+        holder.tvRank.text = rank.toString()
 
-    val btnDelete: Button =
-            view.findViewById(R.id.btnDelete)
+        holder.tvName.text = student.name
 
-    // GET CURRENT STUDENT
+        holder.tvSport.text = student.sport
 
-    val student =
-            studentList[position]
+        holder.tvScore.text =
+            student.score.toString()
 
-    // SET DATA
+        when(rank) {
 
-    nameText.text =
-            "Name : ${student.name}"
+            1 -> {
+                holder.mainLayout.setBackgroundColor(
+                    Color.parseColor("#FFD700")
+                )
+            }
 
-    ageText.text =
-            "Age : ${student.age}"
+            2 -> {
+                holder.mainLayout.setBackgroundColor(
+                    Color.parseColor("#C0C0C0")
+                )
+            }
 
-    sportText.text =
-            "Sport : ${student.sport}"
+            3 -> {
+                holder.mainLayout.setBackgroundColor(
+                    Color.parseColor("#CD7F32")
+                )
+            }
 
-    categoryText.text =
-            "Category : ${student.category}"
-
-    // DELETE BUTTON CLICK
-
-    btnDelete.setOnClickListener {
-
-        val reference: DatabaseReference =
-                FirebaseDatabase.getInstance()
-                        .getReference("Students")
-
-        student.id?.let {
-
-            reference.child(it)
-                    .removeValue()
-
-            Toast.makeText(
-                    context,
-                    "Student Deleted",
-                    Toast.LENGTH_SHORT
-            ).show()
+            else -> {
+                holder.mainLayout.setBackgroundColor(
+                    Color.WHITE
+                )
+            }
         }
     }
 
-    return view
-}
+    override fun getItemCount(): Int {
+
+        return studentList.size
+    }
 }

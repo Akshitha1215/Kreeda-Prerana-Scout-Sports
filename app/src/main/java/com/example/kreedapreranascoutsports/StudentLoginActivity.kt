@@ -2,67 +2,87 @@ package com.example.kreedapreranascoutsports
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
 
 class StudentLoginActivity : AppCompatActivity() {
 
-    private lateinit var emailEditText: EditText
-    private lateinit var passwordEditText: EditText
-    private lateinit var loginBtn: Button
+    private lateinit var etEmail: EditText
+    private lateinit var etPassword: EditText
+    private lateinit var btnLogin: Button
+    private lateinit var tvRegister: TextView
+
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.student_login)
 
-        emailEditText = findViewById(R.id.studentEmail)
-        passwordEditText = findViewById(R.id.studentPassword)
-        loginBtn = findViewById(R.id.studentLoginBtn)
+        setContentView(R.layout.activity_student_login)
 
-        val registerText: TextView = findViewById(R.id.txtRegister)
+        etEmail =
+            findViewById(R.id.etEmail)
 
-        // 🔹 Go to Register Screen
-        registerText.setOnClickListener {
+        etPassword =
+            findViewById(R.id.etPassword)
+
+        btnLogin =
+            findViewById(R.id.btnLogin)
+
+        tvRegister =
+            findViewById(R.id.tvRegister)
+
+        auth = FirebaseAuth.getInstance()
+
+        btnLogin.setOnClickListener {
+
+            loginStudent()
+        }
+
+        tvRegister.setOnClickListener {
+
             startActivity(
-                Intent(this, StudentRegisterActivity::class.java)
+                Intent(
+                    this,
+                    StudentRegisterActivity::class.java
+                )
             )
         }
+    }
 
-        // 🔹 LOGIN BUTTON
-        loginBtn.setOnClickListener {
+    private fun loginStudent() {
 
-            val email = emailEditText.text.toString().trim()
-            val password = passwordEditText.text.toString().trim()
+        val email =
+            etEmail.text.toString().trim()
 
-            Log.d("LOGIN", "$email $password")
+        val password =
+            etPassword.text.toString().trim()
 
-            if (email.isEmpty() || password.isEmpty()) {
-                Toast.makeText(this, "Please fill all fields", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
-            }
+        auth.signInWithEmailAndPassword(
+            email,
+            password
+        )
+            .addOnSuccessListener {
 
-            // 🔥 FIREBASE AUTH (USING CLEAN MANAGER - STEP 15)
-            FirebaseAuthManager.login(email, password) { success, message ->
-
-                if (success) {
-
-                    Toast.makeText(this, "Login Successful", Toast.LENGTH_SHORT).show()
-
-                    startActivity(
-                        Intent(this, StudentDashboardActivity::class.java)
+                startActivity(
+                    Intent(
+                        this,
+                        StudentDashboardActivity::class.java
                     )
+                )
 
-                    finish()
-
-                } else {
-
-                    Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
-                }
+                finish()
             }
-        }
+            .addOnFailureListener {
+
+                Toast.makeText(
+                    this,
+                    "Student Login Failed",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
     }
 }

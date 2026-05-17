@@ -1,208 +1,161 @@
 package com.example.kreedapreranascoutsports
 
-import android.graphics.Color
 import android.os.Bundle
-import android.text.Spannable
-import android.text.SpannableString
-import android.text.style.ForegroundColorSpan
-import android.widget.ArrayAdapter
 import android.widget.Button
 import android.widget.EditText
-import android.widget.ListView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.firebase.database.*
 
 class LeaderboardActivity : AppCompatActivity() {
 
-    private lateinit var nameEditText: EditText
-    private lateinit var scoreEditText: EditText
-    private lateinit var addButton: Button
-    private lateinit var leaderboardListView: ListView
+    private lateinit var etStudentName: EditText
+    private lateinit var etStudentScore: EditText
+    private lateinit var btnAddScore: Button
+    private lateinit var recyclerLeaderboard: RecyclerView
 
-    private lateinit var playerList: ArrayList<Player>
-    private lateinit var displayList: ArrayList<SpannableString>
+    private lateinit var database: DatabaseReference
 
-    private lateinit var adapter: ArrayAdapter<SpannableString>
+    private val studentList =
+        ArrayList<Student>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setContentView(R.layout.leaderboard)
+        setContentView(R.layout.activity_leaderboard)
 
-        // CONNECT XML IDS
+        etStudentName =
+            findViewById(R.id.etStudentName)
 
-        nameEditText =
-            findViewById(R.id.nameEditText)
+        etStudentScore =
+            findViewById(R.id.etStudentScore)
 
-        scoreEditText =
-            findViewById(R.id.scoreEditText)
+        btnAddScore =
+            findViewById(R.id.btnAddScore)
 
-        addButton =
-            findViewById(R.id.addButton)
+        recyclerLeaderboard =
+            findViewById(R.id.recyclerLeaderboard)
 
-        leaderboardListView =
-            findViewById(R.id.leaderboardListView)
+        recyclerLeaderboard.layoutManager =
+            LinearLayoutManager(this)
 
-        // ARRAY LISTS
+        database = FirebaseDatabase
+            .getInstance()
+            .getReference("leaderboard")
 
-        playerList = ArrayList()
+        btnAddScore.setOnClickListener {
 
-        displayList = ArrayList()
+            addStudentScore()
+        }
 
-        // ADAPTER
+        loadLeaderboard()
+    }
 
-        adapter = ArrayAdapter(
-            this,
-            android.R.layout.simple_list_item_1,
-            displayList
+    private fun addStudentScore() {
+
+        val studentName =
+            etStudentName.text.toString().trim()
+
+        val scoreText =
+            etStudentScore.text.toString().trim()
+
+        if (studentName.isEmpty()
+            || scoreText.isEmpty()
+        ) {
+
+            Toast.makeText(
+                this,
+                "Enter all fields",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
+        val studentId =
+            database.push().key
+
+        if (studentId == null) {
+
+            Toast.makeText(
+                this,
+                "Failed to Generate ID",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
+        val student = Student(
+            id = studentId,
+            name = studentName,
+            score = scoreText.toInt()
         )
 
-        leaderboardListView.adapter = adapter
-
-        // BUTTON CLICK
-
-        addButton.setOnClickListener {
-
-            val name =
-                nameEditText.text
-                    .toString()
-                    .trim()
-
-            val scoreText =
-                scoreEditText.text
-                    .toString()
-                    .trim()
-
-            // VALIDATION
-
-            if (name.isEmpty() || scoreText.isEmpty()) {
+        database.child(studentId)
+            .setValue(student)
+            .addOnSuccessListener {
 
                 Toast.makeText(
                     this,
-                    "Please enter all fields",
+                    "Score Added",
                     Toast.LENGTH_SHORT
                 ).show()
 
-            } else {
-
-                val score = scoreText.toInt()
-
-                // ADD PLAYER
-
-                playerList.add(
-                    Player(name, score)
-                )
-
-                // ASCENDING ORDER SORT (LOWEST FIRST)
-
-                playerList.sortBy { it.score }
-
-                // UPDATE LEADERBOARD
-
-                updateLeaderboard()
-
-                // CLEAR FIELDS
-
-                nameEditText.setText("")
-
-                scoreEditText.setText("")
-
-                Toast.makeText(
-                    this,
-                    "Added Successfully",
-                    Toast.LENGTH_SHORT
-                ).show()
+                etStudentName.text.clear()
+                etStudentScore.text.clear()
             }
-        }
     }
 
-    // UPDATE LEADERBOARD
+    private fun loadLeaderboard() {
 
-    private fun updateLeaderboard() {
+        database.addValueEventListener(
+            object : ValueEventListener {
 
-        displayList.clear()
+                override fun onDataChange(
+                    snapshot: DataSnapshot
+                ) {
 
-        for (i in playerList.indices) {
+                    studentList.clear()
 
-            val player = playerList[i]
+                    for (data in snapshot.children) {
 
-            val text =
-                "${i + 1}. ${player.name}  -  ${player.score}"
+                        val student =
+                            data.getValue(
+                                Student::class.java
+                            )
 
-            val spannable =
-                SpannableString(text)
+                        if (student != null) {
 
-            val start = 3
+                            studentList.add(student)
+                        }
+                    }
 
-            val end =
-                3 + player.name.length
+                    studentList.sortByDescending {
 
-            // 1st (LOWEST SCORE) - GREEN
+                        it.score
+                    }
 
-            if (i == 0) {
+                    recyclerLeaderboard.adapter =
+                        LeaderboardAdapter(
+                            studentList,
+                            database
+                        )
+                }
 
-                spannable.setSpan(
-                    ForegroundColorSpan(
-                        Color.parseColor("#4CAF50")
-                    ),
-                    start,
-                    end,
-                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
+                override fun onCancelled(
+                    error: DatabaseError
+                ) {
+
+                    Toast.makeText(
+                        this@LeaderboardActivity,
+                        error.message,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
             }
-
-            // 2nd - BLUE
-
-            else if (i == 1) {
-
-                spannable.setSpan(
-                    ForegroundColorSpan(
-                        Color.parseColor("#2962FF")
-                    ),
-                    start,
-                    end,
-                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-            }
-
-            // 3rd - RED
-
-            else if (i == 2) {
-
-                spannable.setSpan(
-                    ForegroundColorSpan(
-                        Color.parseColor("#F44336")
-                    ),
-                    start,
-                    end,
-                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-            }
-
-            // OTHERS - BLACK
-
-            else {
-
-                spannable.setSpan(
-                    ForegroundColorSpan(
-                        Color.parseColor("#000000")
-                    ),
-                    start,
-                    end,
-                    Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-            }
-
-            displayList.add(spannable)
-        }
-
-        adapter.notifyDataSetChanged()
+        )
     }
-
-    // PLAYER CLASS
-
-    data class Player(
-        val name: String,
-        val score: Int
-    )
 }

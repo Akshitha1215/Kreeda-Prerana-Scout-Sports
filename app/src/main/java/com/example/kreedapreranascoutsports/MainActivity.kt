@@ -3,66 +3,104 @@ package com.example.kreedapreranascoutsports
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.EditText
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.firebase.auth.FirebaseAuth
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var studentBtn: Button
-    private lateinit var teacherBtn: Button
+    private lateinit var etEmail: EditText
+    private lateinit var etPassword: EditText
+    private lateinit var btnLogin: Button
+    private lateinit var btnRegister: Button
+
+    private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         setContentView(R.layout.activity_main)
 
-        // Bottom Navigation
-        val bottomNav = findViewById<BottomNavigationView>(R.id.bottomNav)
+        etEmail =
+            findViewById(R.id.etEmail)
 
-        // ⭐ LOAD HOME FRAGMENT FIRST (VERY IMPORTANT)
-        supportFragmentManager.beginTransaction()
-            .replace(R.id.fragmentContainer, HomeFragment())
-            .commit()
+        etPassword =
+            findViewById(R.id.etPassword)
 
-        bottomNav.setOnItemSelectedListener { item ->
+        btnLogin =
+            findViewById(R.id.btnLogin)
 
-            when (item.itemId) {
+        btnRegister =
+            findViewById(R.id.btnRegister)
 
-                R.id.nav_home -> {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.fragmentContainer, HomeFragment())
-                        .commit()
-                    true
-                }
+        auth = FirebaseAuth.getInstance()
 
-                R.id.nav_leaderboard -> {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.fragmentContainer, LeaderboardFragment())
-                        .commit()
-                    true
-                }
+        btnLogin.setOnClickListener {
 
-                R.id.nav_analytics -> {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.fragmentContainer, AnalyticsFragment())
-                        .commit()
-                    true
-                }
-
-                R.id.nav_profile -> {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.fragmentContainer, ProfileFragment())
-                        .commit()
-                    true
-                }
-                R.id.nav_teacher -> {
-                    supportFragmentManager.beginTransaction()
-                        .replace(R.id.fragmentContainer, TeacherFragment())
-                        .commit()
-                    true
-                }
-
-                else -> false
-            }
+            loginUser()
         }
+
+        btnRegister.setOnClickListener {
+
+            startActivity(
+                Intent(
+                    this,
+                    RegisterActivity::class.java
+                )
+            )
+        }
+    }
+
+    private fun loginUser() {
+
+        val email =
+            etEmail.text.toString().trim()
+
+        val password =
+            etPassword.text.toString().trim()
+
+        if (email.isEmpty() ||
+            password.isEmpty()
+        ) {
+
+            Toast.makeText(
+                this,
+                "Enter all fields",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            return
+        }
+
+        auth.signInWithEmailAndPassword(
+            email,
+            password
+        )
+            .addOnSuccessListener {
+
+                Toast.makeText(
+                    this,
+                    "Login Successful",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                startActivity(
+                    Intent(
+                        this,
+                        RoleSelectionActivity::class.java
+                    )
+                )
+
+                finish()
+            }
+            .addOnFailureListener {
+
+                Toast.makeText(
+                    this,
+                    "Invalid Email or Password",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
     }
 }

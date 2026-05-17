@@ -21,7 +21,7 @@ class ViewStudentsActivity : AppCompatActivity() {
 
     private lateinit var databaseReference: DatabaseReference
 
-    private lateinit var adapter: StudentAdapter
+    private lateinit var adapter: StudentViewAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -135,7 +135,7 @@ class ViewStudentsActivity : AppCompatActivity() {
                 // SET ADAPTER
 
                 adapter =
-                        StudentAdapter(
+                        StudentViewAdapter(
                                 this@ViewStudentsActivity,
                 filteredList
                         )

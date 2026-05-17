@@ -11,98 +11,78 @@ import com.google.firebase.auth.FirebaseAuth
 
 class TeacherLoginActivity : AppCompatActivity() {
 
-    private lateinit var emailEditText: EditText
-    private lateinit var passwordEditText: EditText
-
-    private lateinit var loginBtn: Button
+    private lateinit var etEmail: EditText
+    private lateinit var etPassword: EditText
+    private lateinit var btnLogin: Button
+    private lateinit var tvRegister: TextView
 
     private lateinit var auth: FirebaseAuth
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setContentView(R.layout.teacher_login)
+        setContentView(R.layout.activity_teacher_login)
+
+        etEmail =
+            findViewById(R.id.etEmail)
+
+        etPassword =
+            findViewById(R.id.etPassword)
+
+        btnLogin =
+            findViewById(R.id.btnLogin)
+
+        tvRegister =
+            findViewById(R.id.tvRegister)
 
         auth = FirebaseAuth.getInstance()
 
-        emailEditText =
-                findViewById(R.id.teacherEmail)
+        btnLogin.setOnClickListener {
 
-        passwordEditText =
-                findViewById(R.id.teacherPassword)
+            loginTeacher()
+        }
 
-        loginBtn =
-                findViewById(R.id.teacherLoginBtn)
+        tvRegister.setOnClickListener {
 
-        val registerText: TextView =
-                findViewById(R.id.teacherRegisterText)
-
-        // REGISTER PAGE
-
-        registerText.setOnClickListener {
-
-            val intent = Intent(
+            startActivity(
+                Intent(
                     this,
                     TeacherRegisterActivity::class.java
+                )
             )
-
-            startActivity(intent)
         }
+    }
 
-        // LOGIN BUTTON
+    private fun loginTeacher() {
 
-        loginBtn.setOnClickListener {
+        val email =
+            etEmail.text.toString().trim()
 
-            val email =
-                    emailEditText.text
-                            .toString()
-                            .trim()
+        val password =
+            etPassword.text.toString().trim()
 
-            val password =
-                    passwordEditText.text
-                            .toString()
-                            .trim()
+        auth.signInWithEmailAndPassword(
+            email,
+            password
+        )
+            .addOnSuccessListener {
 
-            if (email.isEmpty() || password.isEmpty()) {
+                startActivity(
+                    Intent(
+                        this,
+                        TeacherDashboardActivity::class.java
+                    )
+                )
+
+                finish()
+            }
+            .addOnFailureListener {
 
                 Toast.makeText(
-                        this,
-                        "Enter all fields",
-                        Toast.LENGTH_SHORT
+                    this,
+                    "Teacher Login Failed",
+                    Toast.LENGTH_SHORT
                 ).show()
-
-            } else {
-
-                auth.signInWithEmailAndPassword(
-                        email,
-                        password
-                ).addOnCompleteListener { task ->
-
-                    if (task.isSuccessful) {
-
-                        Toast.makeText(
-                                this,
-                                "Teacher Login Successful",
-                                Toast.LENGTH_SHORT
-                        ).show()
-
-                        val intent = Intent(
-                                this,
-                                TeacherDashboardActivity::class.java
-                        )
-
-                        startActivity(intent)
-
-                    } else {
-
-                        Toast.makeText(
-                                this,
-                                "Invalid Teacher Login",
-                                Toast.LENGTH_SHORT
-                        ).show()
-                    }
-                }
             }
-        }
     }
 }

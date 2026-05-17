@@ -3,62 +3,100 @@ package com.example.kreedapreranascoutsports
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import com.google.firebase.auth.FirebaseAuth
 
 class StudentDashboardActivity : AppCompatActivity() {
 
-    private lateinit var leaderboardBtn: Button
-    private lateinit var stopwatchBtn: Button
-    private lateinit var logoutBtn: Button
+    private lateinit var tvWelcome: TextView
+
+    private lateinit var btnViewLeaderboard: Button
+    private lateinit var btnViewAttendance: Button
+    private lateinit var btnViewEvents: Button
+    private lateinit var btnViewPerformance: Button
+    private lateinit var btnViewAchievements: Button
+    private lateinit var btnLogout: Button
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setContentView(R.layout.student_dashboard)
+        setContentView(R.layout.activity_student_dashboard)
 
-        leaderboardBtn =
-                findViewById(R.id.leaderboardBtn)
+        tvWelcome =
+            findViewById(R.id.tvWelcome)
 
-        stopwatchBtn =
-                findViewById(R.id.stopwatchBtn)
+        btnViewLeaderboard =
+            findViewById(R.id.btnViewLeaderboard)
 
-        logoutBtn =
-                findViewById(R.id.logoutBtn)
+        btnViewAttendance =
+            findViewById(R.id.btnViewAttendance)
 
-        // Leaderboard
+        btnViewEvents =
+            findViewById(R.id.btnViewEvents)
 
-        leaderboardBtn.setOnClickListener {
+        btnViewPerformance =
+            findViewById(R.id.btnViewPerformance)
+
+        btnViewAchievements =
+            findViewById(R.id.btnViewAchievements)
+
+        btnLogout =
+            findViewById(R.id.btnLogout)
+
+        val user =
+            FirebaseAuth.getInstance().currentUser
+
+        tvWelcome.text =
+            "Welcome, Student\n${user?.email}"
+
+        btnViewLeaderboard.setOnClickListener {
 
             startActivity(
-                    Intent(
-                            this,
-                            LeaderboardActivity::class.java
+                Intent(
+                    this,
+                    StudentLeaderboardActivity::class.java
                 )
             )
         }
 
-        // Stopwatch
-
-        stopwatchBtn.setOnClickListener {
+        btnViewAttendance.setOnClickListener {
 
             startActivity(
-                    Intent(
-                            this,
-                            StopwatchActivity::class.java
+                Intent(
+                    this,
+                    StudentAttendanceActivity::class.java
                 )
             )
         }
 
-        // Logout
-
-        logoutBtn.setOnClickListener {
+        btnViewEvents.setOnClickListener {
 
             startActivity(
-                    Intent(
-                            this,
-                            MainActivity::class.java
+                Intent(
+                    this,
+                    EventActivity::class.java
                 )
             )
+        }
+
+        btnViewPerformance.setOnClickListener {
+            startActivity(Intent(this, PerformanceActivity::class.java))
+        }
+
+        btnViewAchievements.setOnClickListener {
+
+            startActivity(
+                Intent(
+                    this,
+                    AchievementActivity::class.java
+                )
+            )
+        }
+
+        btnLogout.setOnClickListener {
+
+            FirebaseAuth.getInstance().signOut()
 
             finish()
         }
